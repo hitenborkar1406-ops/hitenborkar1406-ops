@@ -248,7 +248,7 @@ def render_hero(total, active, best):
     for x in (280, 512):
         stats += f'<path d="M{x} 418V478" stroke="{LINE}"/>'
 
-    line2 = "that solve real problems."
+    line2 = "with real-world impact."
     hl_w = tw(line2, 52, bold=True) * 0.83  # measured: estimate runs ~17% wide for 52px bold
 
     body = (
@@ -265,7 +265,7 @@ def render_hero(total, active, best):
         f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="28" fill="none" stroke="{LINE}"/>'
         f'<rect x="64" y="66" width="28" height="4" rx="2" fill="{OLIVE}"/>'
         + t(106, 74, "HITEN BORKAR · ENGINEERING PORTFOLIO", 16, OLIVE, 700, ls=3)
-        + t(64, 168, "Building systems", 52, INK, 800)
+        + t(64, 168, "Engineering software", 52, INK, 800)
         + f'<rect x="58" y="206" width="{hl_w + 12:.0f}" height="26" rx="8" fill="{YELLOW}" fill-opacity=".9" class="sweep" style="animation-delay:.5s"/>'
         + t(64, 236, line2, 52, OLIVE, 800)
         + t(64, 292, "Computer Science Engineer", 22, SOFT, 600)
@@ -276,7 +276,7 @@ def render_hero(total, active, best):
         f'<rect x="{px - 5}" y="{py - 5}" width="{ps + 10}" height="{ps + 10}" rx="31" fill="none" stroke="{OLIVE}" stroke-width="3"/>'
         f'<image x="{px}" y="{py}" width="{ps}" height="{ps}" preserveAspectRatio="xMidYMid slice" clip-path="url(#portrait-clip)" href="data:image/webp;base64,{b64}"/>'
     )
-    save("hero.svg", W, H, "Hiten Borkar — Building systems that solve real problems", body)
+    save("hero.svg", W, H, "Hiten Borkar — Engineering software with real-world impact", body)
 
 
 def render_nav():
@@ -324,17 +324,17 @@ def render_about():
     focus = [
         ("code-xml", "Full-stack applications", "React · FastAPI · Flask"),
         ("brain-circuit", "Data & machine learning", "Pandas · XGBoost · Plotly"),
-        ("shield", "Tested & reliable", "Automated tests with pytest"),
+        ("shield", "Quality-focused code", "Automated tests with pytest"),
     ]
     body = (
         panel(W, H, 26, glow=(180, 40, 420, YELLOW, 0.22))
         + icon_tile(48, 36, 44, "graduation-cap", 24)
         + t(108, 66, "ABOUT", 16, OLIVE, 700, mono=True, ls=3)
-        + t(48, 124, "Practical software,", 40, INK, 800)
-        + t(48, 168, "driven by data.", 40, OLIVE, 800)
-        + t(48, 206, "I turn real-world problems into working systems, from", 18, SOFT, 500)
-        + t(48, 232, "predicting traffic congestion in Nagpur to analysing", 18, SOFT, 500)
-        + t(48, 258, "every ball of an IPL season.", 18, SOFT, 500)
+        + t(48, 124, "Thoughtful engineering,", 40, INK, 800)
+        + t(48, 168, "informed by data.", 40, OLIVE, 800)
+        + t(48, 206, "I build software at the intersection of engineering,", 18, SOFT, 500)
+        + t(48, 232, "data and machine learning — from urban traffic", 18, SOFT, 500)
+        + t(48, 258, "prediction to cricket analytics.", 18, SOFT, 500)
         + f'<path d="M668 40V260" stroke="{LINE}"/>'
     )
     for i, (icon, title, sub) in enumerate(focus):
@@ -344,7 +344,7 @@ def render_about():
             + t(790, y + 25, title, 24, INK, 800)
             + t(790, y + 50, sub, 17, MUTED, 600)
         )
-    save("about.svg", W, H, "About — Computer Science Engineer building practical, data-driven software", body)
+    save("about.svg", W, H, "About — Computer Science Engineer building data-informed software", body)
 
 
 def render_connect():
@@ -353,14 +353,14 @@ def render_connect():
     pw = 24 + 24 + 12 + tw(email, 20, bold=True) + 48
     body = (
         panel(W, H, 26, fill="url(#olive)", stroke="#4A4D30", glow=(1050, 30, 420, YELLOW, 0.25))
-        + t(48, 92, "Let\u2019s build something useful.", 42, CREAM, 800)
-        + t(48, 134, "Reach out about projects, ideas or collaboration.", 20, "#D9D2B8", 500)
+        + t(48, 92, "Let\u2019s turn ideas into impact.", 42, CREAM, 800)
+        + t(48, 134, "Open to meaningful projects, ideas and collaboration.", 20, "#D9D2B8", 500)
         + t(48, 176, "PORTFOLIO  ·  LINKEDIN  ·  LEETCODE", 14, YELLOW, 700, mono=True, ls=2.5)
         + f'<rect x="{W - 48 - pw:.0f}" y="76" width="{pw:.0f}" height="58" rx="29" fill="url(#yellow)"/>'
         + lucide("mail", round(W - 48 - pw + 26), 93, 24, OLIVE)
         + t(round(W - 48 - pw + 62), 112, email, 20, INK, 800)
     )
-    save("connect.svg", W, H, "Let\u2019s build something useful — hitenborkar1406@gmail.com", body)
+    save("connect.svg", W, H, "Let\u2019s turn ideas into impact — hitenborkar1406@gmail.com", body)
 
 
 def render_activity(total, days_count, active, current, best, busiest, monthly):
@@ -544,10 +544,10 @@ def render_languages(repos):
 
 def render_repo_cards(repos):
     items = [
-        ("repo-traffic.svg", "SMART_TRAFFIC_MANAGEMENT_SYSTEM", "Smart Traffic Management", "Predictive congestion and alternate routing for Nagpur.", "React · FastAPI · XGBoost · Leaflet"),
-        ("repo-ipl.svg", "IPL_CRUNCH", "IPL Crunch ’26", "Ball-by-ball IPL analytics from raw Cricsheet JSON.", "Python · Pandas · Plotly · SciPy"),
-        ("repo-blindspot.svg", "PROMPTWARS", "The Blind Spot", "AI-assisted analysis of assumptions and decision biases.", "JavaScript · HTML · CSS"),
-        ("repo-rental.svg", "VEHICLE-RENTAL-SYSTEM", "Vehicle Rental System", "Flask app with booking rules and automated tests.", "Python · Flask · SQLite · pytest"),
+        ("repo-traffic.svg", "SMART_TRAFFIC_MANAGEMENT_SYSTEM", "Smart Traffic Management", "Traffic forecasting and alternate routing for Nagpur.", "React · FastAPI · XGBoost · Leaflet"),
+        ("repo-ipl.svg", "IPL_CRUNCH", "IPL Crunch ’26", "Ball-by-ball insights from Cricsheet IPL data.", "Python · Pandas · Plotly · SciPy"),
+        ("repo-blindspot.svg", "PROMPTWARS", "The Blind Spot", "AI-assisted exploration of assumptions and biases.", "JavaScript · HTML · CSS"),
+        ("repo-rental.svg", "VEHICLE-RENTAL-SYSTEM", "Vehicle Rental System", "Flask rental platform with tested booking rules.", "Python · Flask · SQLite · pytest"),
     ]
     for i, (file, key, title, desc, stack) in enumerate(items, 1):
         data = repos.get(key, {})
