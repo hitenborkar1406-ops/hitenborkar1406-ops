@@ -18,7 +18,8 @@ import re
 from collections import defaultdict
 from datetime import date, datetime, timedelta
 from pathlib import Path
-from xml.sax.saxutils import escape
+from xml.etree import ElementTree
+from xml.sax.saxutils import escape, quoteattr
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "cards"
@@ -74,7 +75,7 @@ FALLBACK_COLORS = ["#5B5E3C", "#E9B800", "#B5532F", "#8A6D3B", "#7E8C54", "#C784
 def svg(w, h, title, body):
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
-        f'width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(title)}">'
+        f'width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label={quoteattr(title)}>'
         f"<title>{escape(title)}</title><defs>{DEFS}</defs><style>{STYLE}</style>{body}</svg>"
     )
 
@@ -509,21 +510,24 @@ def render_skills():
         y_cursor += row_heights[ri] + between
         if ri < len(row_heights) - 1:
             body += f'<path d="M{pad} {y_cursor - between / 2:.0f}H{W - pad}" stroke="{LINE}" stroke-dasharray="2 6"/>'
-    save("skills.svg", W, int(H), "Technical skills", body)
+    labels = [label for _, _, skills in SKILL_GROUPS for label, _, _ in skills]
+    save("skills.svg", W, int(H), "Technical skills including " + ", ".join(labels), body)
 
 
-def refresh_readme_versions():
-    """Only refresh the image URLs for cards whose actual content changed."""
+def refresh_readme_cards():
+    """Keep the cache key and text alternative in sync with each rendered card."""
     if not README.exists():
         return
 
-    def versioned_url(match):
-        card = OUT / match.group(1)
-        digest = hashlib.sha256(card.read_bytes()).hexdigest()[:12]
-        return f"cards/{card.name}?v={digest}"
+    def update_card(match):
+        card = (OUT / match["file"]).read_bytes()
+        digest = hashlib.sha256(card).hexdigest()[:12]
+        tag = re.sub(r"\?v=[\w-]+", f"?v={digest}", match.group())
+        title = ElementTree.fromstring(card).attrib["aria-label"]
+        return re.sub(r'alt="[^"]*"', lambda _: "alt=" + quoteattr(title), tag)
 
     text = README.read_text(encoding="utf-8")
-    new = re.sub(r"cards/([\w-]+\.svg)\?v=[\w-]+", versioned_url, text)
+    new = re.sub(r'<img [^>]*src="[^"]*/cards/(?P<file>[\w-]+\.svg)\?v=[\w-]+"[^>]*>', update_card, text)
     if new != text:
         README.write_text(new, encoding="utf-8")
 
@@ -543,7 +547,7 @@ def main():
     render_languages(repos)
     render_skills()
 
-    refresh_readme_versions()
+    refresh_readme_cards()
     print(f"Rendered profile cards: {len(days)} contribution days, {total} contributions, {len(repos)} repositories.")
 
 

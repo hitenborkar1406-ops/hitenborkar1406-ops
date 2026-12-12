@@ -60,7 +60,7 @@ A browser prototype for questioning a decision before you commit to it. I used v
 <details>
 <summary>More languages, tools and computer science topics</summary>
 
-<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/skills.svg?v=52360a169c20" width="100%" alt="C, C++, Java, Python, JavaScript, SQL, HTML, CSS, pandas, NumPy, Matplotlib, data structures, operating systems, networks, databases, software design, Git, Linux and Google Cloud">
+<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/skills.svg?v=9208905df56c" width="100%" alt="Technical skills including C, C++, Python, Java, JavaScript, SQL, HTML5, CSS3, Pandas, NumPy, Matplotlib, DSA, OOP, DBMS, Operating Systems, Computer Networks, UML, OOD, GoF Design Patterns, Git, GitHub, Linux, VS Code, Google Cloud, Compute Engine, Cloud Storage, VPC, Cloud Shell">
 
 </details>
 
@@ -73,16 +73,16 @@ I’m practicing [data structures and algorithms](https://github.com/hitenborkar
 
 ## GitHub activity
 
-<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/activity.svg?v=2bbe691340ba" width="100%" alt="Monthly contributions, streaks and active days">
+<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/activity.svg?v=2bbe691340ba" width="100%" alt="584 contributions on 91 of 365 days. Longest streak of 69 days.">
 
 <details>
 <summary>Contribution calendar and language breakdown</summary>
 
-<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/heatmap.svg?v=4441ba27eac4" width="100%" alt="Daily contributions over the past year">
+<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/heatmap.svg?v=4441ba27eac4" width="100%" alt="584 contributions from 13 Dec 2025 to 12 Dec 2026. Peak of 86 on 10 NOV 2026.">
 
 Language percentages reflect bytes of code in the four selected project repositories.
 
-<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/languages.svg?v=a9479ffd191a" width="100%" alt="Languages by code size in the four selected projects">
+<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/languages.svg?v=a9479ffd191a" width="100%" alt="Share by code size — JavaScript 36.4%, Python 32.1%, CSS 15.4%, HTML 12.1%, Jupyter Notebook 3.5%, Shell 0.1%, Dockerfile 0.1%, Other 0.2%">
 
 </details>
 
