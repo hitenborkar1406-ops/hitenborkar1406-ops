@@ -51,6 +51,19 @@ A browser prototype for questioning a decision before you commit to it. I used v
 
 [Explore the interaction logic](https://github.com/hitenborkar1406-ops/PROMPTWARS/blob/main/app.js)
 
+## What I use
+
+- **Backend and data** · Python, FastAPI, Flask, SQLite, pandas, XGBoost and pytest
+- **Web and maps** · JavaScript, React and Leaflet
+- **Hardware and messaging** · ESP32 and MQTT
+
+<details>
+<summary>More languages, tools and computer science topics</summary>
+
+<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/skills.svg?v=20261212" width="100%" alt="C, C++, Java, Python, JavaScript, SQL, HTML, CSS, pandas, NumPy, Matplotlib, data structures, operating systems, networks, databases, software design, Git, Linux and Google Cloud">
+
+</details>
+
 <h2 align="center">GitHub Activity</h2>
 
 <div align="center">
@@ -63,12 +76,6 @@ A browser prototype for questioning a decision before you commit to it. I used v
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/languages.svg?v=20261212" width="100%" alt="Programming language distribution across featured repositories"/>
-</div>
-
-<h2 align="center">Technical Skills</h2>
-
-<div align="center">
-  <img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/skills.svg?v=20261212" width="100%" alt="Skills: languages, web development, ML and data, CS fundamentals, design and tools, Google Cloud"/>
 </div>
 
 ## Get in touch
