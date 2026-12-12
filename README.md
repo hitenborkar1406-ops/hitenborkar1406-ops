@@ -58,6 +58,19 @@
   <a href="https://hitenborkar1406-ops.github.io/Portfolio/"><strong>Portfolio site</strong></a>
 </p>
 
+<p align="center">
+  <sub>
+    More on GitHub:
+    <a href="https://github.com/hitenborkar1406-ops/DSA">DSA</a> ·
+    <a href="https://github.com/hitenborkar1406-ops/Portfolio">Portfolio</a> ·
+    <a href="https://github.com/hitenborkar1406-ops/1M1B">1M1B</a> ·
+    <a href="https://github.com/hitenborkar1406-ops/IDEA-LAB-5TH-SEM">Idea Lab</a> ·
+    <a href="https://github.com/hitenborkar1406-ops/SL2-MINI_PROJECT">SL2 Mini Project</a> ·
+    <a href="https://github.com/hitenborkar1406-ops/hexagon-new">Hexagon</a> ·
+    <a href="https://github.com/hitenborkar1406-ops?tab=repositories">all repositories</a>
+  </sub>
+</p>
+
 <h2 align="center">Code Distribution</h2>
 
 <div align="center">
