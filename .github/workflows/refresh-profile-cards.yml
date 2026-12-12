@@ -113,10 +113,29 @@ jobs:
           python-version: "3.12"
       - name: Render SVG analytics cards
         run: python scripts/render_readme_cards.py
+      - name: Validate generated SVG cards
+        run: |
+          python - <<'PY'
+          import pathlib, sys
+          from xml.etree import ElementTree
+
+          bad = []
+          for path in sorted(pathlib.Path("cards").glob("*.svg")):
+              try:
+                  ElementTree.parse(path)
+              except ElementTree.ParseError as error:
+                  bad.append(f"{path}: {error}")
+          if bad:
+              sys.exit("Malformed SVG cards:\n" + "\n".join(bad))
+          print("All SVG cards are well-formed.")
+          PY
       - name: Commit refreshed cards and data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add cards/ data/contributions.json data/repos.json README.md
-          git diff --cached --quiet || git commit -m "chore: refresh profile analytics"
+          git diff --cached --quiet && echo "Nothing to commit." && exit 0
+          git commit -m "chore: refresh profile analytics"
+          # Rebase onto anything pushed while this job ran so the push cannot be rejected.
+          git pull --rebase origin main
           git push
