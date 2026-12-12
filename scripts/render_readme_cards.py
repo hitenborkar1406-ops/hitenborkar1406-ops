@@ -263,10 +263,10 @@ def render_hero():
 
 def render_activity(total, days_count, active, current, best, busiest, monthly):
     W, H = 1200, 448
-    keys = sorted(monthly) or [(date.today() - timedelta(days=30 * i)).strftime("%Y-%m") for i in range(11, -1, -1)]
+    keys = sorted(monthly)
     values = [monthly.get(k, 0) for k in keys]
     maximum = max(values) or 1
-    peak = max(keys, key=lambda k: monthly.get(k, 0))
+    peak = max(keys, key=monthly.get)
     peak_label = datetime.strptime(peak, "%Y-%m").strftime("%B %Y").upper()
 
     body = (
@@ -274,10 +274,10 @@ def render_activity(total, days_count, active, current, best, busiest, monthly):
         '<linearGradient id="peak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE266"/><stop offset="1" stop-color="#F2BE00"/></linearGradient></defs>'
         + panel(W, H, 26, glow=(1000, 40, 420, YELLOW, 0.30))
         + lucide("trending-up", 48, 38, 22, OLIVE)
-        + t(82, 55, "GITHUB ACTIVITY · LAST 365 DAYS", 16, MUTED, 700, ls=2.5)
+        + t(82, 55, f"GITHUB ACTIVITY · {days_count} DAYS", 16, MUTED, 700, ls=2.5)
         + t(48, 138, f"{total:,}", 72, INK, 800)
         + t(48 + tw(f"{total:,}", 72, bold=True) + 18, 138, "contributions", 28, OLIVE, 700)
-        + t(48, 172, f"PEAK MONTH · {peak_label}", 15, MUTED, 600, ls=2)
+        + t(48, 172, f"PEAK MONTH · {peak_label}" if total else "NO CONTRIBUTIONS IN THIS PERIOD", 15, MUTED, 600, ls=2)
     )
     base, top, x0, span = 376, 206, 48, 744
     for frac in (0, 0.5, 1):
@@ -288,7 +288,7 @@ def render_activity(total, days_count, active, current, best, busiest, monthly):
     for i, (key, value) in enumerate(zip(keys, values)):
         bw = min(40, slot - 10)
         x = x0 + i * slot + (slot - bw) / 2
-        h = 0 if value == 0 else max(8, (base - top) * (value / maximum) ** 0.7)
+        h = (base - top) * value / maximum
         is_peak = key == peak and value > 0
         if h:
             body += top_bar(round(x, 1), round(base - h, 1), bw, round(h, 1), 9, "url(#peak)" if is_peak else "url(#bar)", f' class="grow" style="animation-delay:{i * 0.06:.2f}s"')
@@ -305,9 +305,9 @@ def render_activity(total, days_count, active, current, best, busiest, monthly):
         pass
     body += f'<path d="M834 44V{H - 44}" stroke="{LINE}"/>'
     blocks = [
-        ("flame", str(best), " days", f"LONGEST STREAK · NOW {current}"),
+        ("flame", str(best), " days", f"LONGEST STREAK · CURRENT {current}"),
         ("calendar-check", str(active), f" / {days_count}", "DAYS WITH A CONTRIBUTION"),
-        ("zap", str(int(busiest.get("contributionCount", 0))), "", f"BUSIEST DAY · {busy_date}"),
+        ("zap", str(int(busiest.get("contributionCount", 0))), "", f"BUSIEST DAY · {busy_date}" if total else "DAILY CONTRIBUTIONS"),
     ]
     for i, (icon, value, unit, label) in enumerate(blocks):
         y = 52 + i * 128
@@ -317,7 +317,7 @@ def render_activity(total, days_count, active, current, best, busiest, monthly):
             + (t(930 + tw(value, 54, bold=True) + 10, y + 56, unit, 22, OLIVE, 700) if unit else "")
             + t(872, y + 88, label, 14, MUTED, 600, ls=0.8)
         )
-    save("activity.svg", W, H, "GitHub activity over the last 12 months", body)
+    save("activity.svg", W, H, f"{total:,} contributions on {active} of {days_count} days. Longest streak of {best} days.", body)
 
 
 def render_heatmap(days, total):
@@ -520,6 +520,8 @@ def refresh_readme_versions(version):
 def main():
     contrib = read_json(DATA, {"total": 0, "weeks": []})
     days = flatten(contrib)[-WINDOW:]
+    if not days:
+        raise ValueError("No contribution calendar found. Keeping the previous cards.")
     counts, active, current, best, busiest, monthly = activity_stats(days)
     total = sum(counts.values())  # always equals the sum of the days shown
     repos = read_json(REPOS, {})
