@@ -91,4 +91,32 @@
 
 <br/>
 
-<div align="center"><sub>Activity and language stats refresh daily with GitHub Actions.</sub></div>
+<details>
+<summary><strong>Plain-text profile</strong> (for screen readers, search and slow connections)</summary>
+
+<br/>
+
+**Hiten Borkar** · Computer Science student at Ramdeobaba University (class of 2028), Nagpur, India.
+
+I build full-stack applications, data and machine-learning projects, and connected-device prototypes. I made a map to compare routes across my city at rush hour, and with cricket data I try to work out what turns an IPL match.
+
+**Featured projects**
+
+- [Smart Traffic Management](https://github.com/hitenborkar1406-ops/SMART_TRAFFIC_MANAGEMENT_SYSTEM) ([live demo](https://smart-traffic-management-system-pi.vercel.app)): compare routes and congestion across Nagpur. React, FastAPI, XGBoost, Leaflet.
+- [IPL Crunch ’26](https://github.com/hitenborkar1406-ops/IPL_CRUNCH): how do early wickets affect an IPL team’s chances? Python, Pandas, Plotly, SciPy.
+- [The Blind Spot](https://github.com/hitenborkar1406-ops/PROMPTWARS): a prototype that prompts you to question assumptions. JavaScript, HTML, CSS.
+- [Vehicle Rental System](https://github.com/hitenborkar1406-ops/VEHICLE-RENTAL-SYSTEM): prevent overlapping bookings and handle cancellations. Python, Flask, SQLite, pytest.
+
+**Achievements**
+
+- Smart IV Drip Monitoring System: an ESP32 and MQTT sending fluid-level readings to the nurses’ station and triggering alerts.
+- 2nd place, Hacksagon 2026 (ABV-IIITM).
+- 2nd runner-up, RCOEM TBI Ideathon (₹5,000 team prize).
+
+**Skills**: C, C++, Python, Java, JavaScript, SQL, HTML5, CSS3, React, FastAPI, Flask, Leaflet, Pandas, NumPy, SciPy, XGBoost, Plotly, Matplotlib, ESP32, MQTT, SQLite, DSA, OOP, DBMS, operating systems, computer networks, UML, OOD, GoF design patterns, Git, GitHub, Linux, VS Code, Google Cloud (Compute Engine, Cloud Storage, VPC, Cloud Shell).
+
+**Contact**: open to software engineering internships. [Email](mailto:hitenborkar1406@gmail.com) · [LinkedIn](https://www.linkedin.com/in/hiten-borkar-153a29326) · [LeetCode](https://leetcode.com/u/Hiten-1406/) · [Portfolio](https://hitenborkar1406-ops.github.io/Portfolio/)
+
+</details>
+
+<div align="center"><sub>Activity and language stats refresh daily with GitHub Actions. <a href="scripts/render_readme_cards.py">How the cards are generated</a>.</sub></div>
