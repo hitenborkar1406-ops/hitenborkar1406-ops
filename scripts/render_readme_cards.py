@@ -580,19 +580,27 @@ def render_repo_cards(repos):
 SKILL_GROUPS = [
     ("LANGUAGES", "code-xml", [
         ("C", "brand", "c"), ("C++", "brand", "cplusplus"), ("Python", "brand", "python"),
-        ("Java", "brand", "java"), ("JavaScript", "brand", "javascript"), ("SQL", "lucide", "table-properties"),
+        ("Java", "brand", "java"), ("JavaScript", "brand", "javascript"),
     ]),
-    ("WEB DEVELOPMENT", "monitor", [("HTML5", "brand", "html5"), ("CSS3", "brand", "css3")]),
-    ("ML & DATA", "brain-circuit", [("Pandas", "brand", "pandas"), ("NumPy", "brand", "numpy"), ("Matplotlib", "brand", "matplotlib")]),
+    ("WEB & BACKEND", "monitor", [
+        ("HTML5", "brand", "html5"), ("CSS3", "brand", "css3"), ("React", "brand", "react"),
+        ("FastAPI", "brand", "fastapi"), ("Flask", "brand", "flask"), ("Leaflet", "mono", "leaflet"),
+    ]),
+    ("ML & DATA", "brain-circuit", [
+        ("Pandas", "brand", "pandas"), ("NumPy", "brand", "numpy"), ("SciPy", "mono", "scipy"),
+        ("XGBoost", "lucide", "trending-up"), ("Plotly", "brand", "plotly"), ("Matplotlib", "brand", "matplotlib"),
+    ]),
+    ("IOT & EMBEDDED", "cpu", [("ESP32", "mono", "espressif"), ("MQTT", "mono", "mqtt")]),
+    ("DATABASES", "database", [("SQL", "lucide", "table-properties"), ("SQLite", "brand", "sqlite"), ("DBMS", "lucide", "database")]),
     ("CS FUNDAMENTALS", "graduation-cap", [
-        ("DSA", "lucide", "binary"), ("OOP", "lucide", "boxes"), ("DBMS", "lucide", "database"),
+        ("DSA", "lucide", "binary"), ("OOP", "lucide", "boxes"),
         ("Operating Systems", "lucide", "cpu"), ("Computer Networks", "lucide", "network"),
     ]),
     ("DESIGN & TOOLS", "wrench", [
         ("UML", "lucide", "shapes"), ("OOD", "lucide", "component"), ("GoF Design Patterns", "lucide", "puzzle"),
         ("Git", "brand", "git"), ("GitHub", "mono", "github"), ("Linux", "mono", "linux"), ("VS Code", "brand", "vscode"),
     ]),
-    ("CLOUD · GOOGLE CLOUD", "cloud", [
+    ("CLOUD", "cloud", [
         ("Google Cloud", "brand", "googlecloud"), ("Compute Engine", "lucide", "server"),
         ("Cloud Storage", "lucide", "hard-drive"), ("VPC", "lucide", "shield"), ("Cloud Shell", "lucide", "terminal"),
     ]),
@@ -600,7 +608,7 @@ SKILL_GROUPS = [
 
 
 def render_skills():
-    W, pad, cols, gap = 1200, 48, 3, 28
+    W, pad, cols, gap = 1200, 48, 4, 28
     col_w = (W - 2 * pad - gap * (cols - 1)) / cols
     chip_h, chip_gap = 46, 10
     layouts = []

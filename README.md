@@ -61,7 +61,7 @@
 <h2 align="center">Technical Skills</h2>
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/skills.svg?v=7bc09b2486c2" width="100%" alt="Technical skills including C, C++, Python, Java, JavaScript, SQL, HTML5, CSS3, Pandas, NumPy, Matplotlib, DSA, OOP, DBMS, Operating Systems, Computer Networks, UML, OOD, GoF Design Patterns, Git, GitHub, Linux, VS Code, Google Cloud, Compute Engine, Cloud Storage, VPC, Cloud Shell"/>
+  <img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/skills.svg?v=1f9b12343949" width="100%" alt="Technical skills including C, C++, Python, Java, JavaScript, HTML5, CSS3, React, FastAPI, Flask, Leaflet, Pandas, NumPy, SciPy, XGBoost, Plotly, Matplotlib, ESP32, MQTT, SQL, SQLite, DBMS, DSA, OOP, Operating Systems, Computer Networks, UML, OOD, GoF Design Patterns, Git, GitHub, Linux, VS Code, Google Cloud, Compute Engine, Cloud Storage, VPC, Cloud Shell"/>
 </div>
 
 <h2 align="center">Let’s Connect</h2>
