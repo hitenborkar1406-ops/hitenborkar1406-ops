@@ -504,7 +504,6 @@ def render_heatmap(days, total):
     for row, name in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
         body += t(48, y0 + row * pitch + 13, name, 15, MUTED, 600)
 
-    peak_cell = None
     for col in range(columns):
         for row in range(7):
             day = first + timedelta(days=col * 7 + row)
@@ -515,16 +514,12 @@ def render_heatmap(days, total):
             x, y = x0 + col * pitch, y0 + row * pitch
             label = f"{day.strftime('%A, %B %-d, %Y')}: {count} contribution{'' if count == 1 else 's'}"
             body += f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="4" fill="{HEAT[level(count)]}" class="pop" style="animation-delay:{0.1 + col * 0.012 + row * 0.008:.3f}s"><title>{escape(label)}</title></rect>'
-            if key == peak_day and count > 0:
-                peak_cell = (x, y)
-    if peak_cell:
-        body += f'<rect x="{peak_cell[0] - 2.5}" y="{peak_cell[1] - 2.5}" width="{cell + 5}" height="{cell + 5}" rx="6" fill="none" stroke="{INK}" stroke-width="2"/>'
 
     fy = 348
     if peak_day:
         pd = datetime.strptime(peak_day, "%Y-%m-%d").strftime("%d %b %Y").upper()
         body += (
-            f'<rect x="48" y="{fy - 14}" width="17" height="17" rx="4" fill="{HEAT[level(counts[peak_day])]}" stroke="{INK}" stroke-width="2"/>'
+            f'<rect x="48" y="{fy - 14}" width="17" height="17" rx="4" fill="{HEAT[level(counts[peak_day])]}"/>'
             + t(76, fy, f"PEAK DAY · {pd} · {counts[peak_day]} CONTRIBUTIONS", 15, SOFT, 700, ls=1.5)
         )
     lx = 1152 - tw("More", 15, True) - 14 - (5 * pitch - 3)
