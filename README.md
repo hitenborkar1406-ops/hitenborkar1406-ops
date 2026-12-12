@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/hero.svg?v=20261212" width="100%" alt="Hiten Borkar · Software developer · Nagpur, India"/>
+<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/hero.svg?v=fd41f6b7cf97" width="100%" alt="Hiten Borkar · Software developer · Nagpur, India"/>
 
 <p>
   <a href="https://hitenborkar1406-ops.github.io/Portfolio/"><strong>Portfolio</strong></a> ·
@@ -60,7 +60,7 @@ A browser prototype for questioning a decision before you commit to it. I used v
 <details>
 <summary>More languages, tools and computer science topics</summary>
 
-<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/skills.svg?v=20261212" width="100%" alt="C, C++, Java, Python, JavaScript, SQL, HTML, CSS, pandas, NumPy, Matplotlib, data structures, operating systems, networks, databases, software design, Git, Linux and Google Cloud">
+<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/skills.svg?v=52360a169c20" width="100%" alt="C, C++, Java, Python, JavaScript, SQL, HTML, CSS, pandas, NumPy, Matplotlib, data structures, operating systems, networks, databases, software design, Git, Linux and Google Cloud">
 
 </details>
 
@@ -73,16 +73,16 @@ I’m practicing [data structures and algorithms](https://github.com/hitenborkar
 
 ## GitHub activity
 
-<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/activity.svg?v=20261212" width="100%" alt="Monthly contributions, streaks and active days">
+<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/activity.svg?v=2bbe691340ba" width="100%" alt="Monthly contributions, streaks and active days">
 
 <details>
 <summary>Contribution calendar and language breakdown</summary>
 
-<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/heatmap.svg?v=20261212" width="100%" alt="Daily contributions over the past year">
+<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/heatmap.svg?v=4441ba27eac4" width="100%" alt="Daily contributions over the past year">
 
 Language percentages reflect bytes of code in the four selected project repositories.
 
-<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/languages.svg?v=20261212" width="100%" alt="Languages by code size in the four selected projects">
+<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/languages.svg?v=a9479ffd191a" width="100%" alt="Languages by code size in the four selected projects">
 
 </details>
 

@@ -12,6 +12,7 @@ Design notes
   between them is part of the artwork instead of depending on HTML whitespace.
 """
 import base64
+import hashlib
 import json
 import re
 from collections import defaultdict
@@ -511,12 +512,18 @@ def render_skills():
     save("skills.svg", W, int(H), "Technical skills", body)
 
 
-def refresh_readme_versions(version):
-    """Bump the ?v= cache-buster on card URLs so GitHub's image proxy refetches them."""
+def refresh_readme_versions():
+    """Only refresh the image URLs for cards whose actual content changed."""
     if not README.exists():
         return
+
+    def versioned_url(match):
+        card = OUT / match.group(1)
+        digest = hashlib.sha256(card.read_bytes()).hexdigest()[:12]
+        return f"cards/{card.name}?v={digest}"
+
     text = README.read_text(encoding="utf-8")
-    new = re.sub(r"(cards/[\w-]+\.svg)\?v=[\w-]+", rf"\1?v={version}", text)
+    new = re.sub(r"cards/([\w-]+\.svg)\?v=[\w-]+", versioned_url, text)
     if new != text:
         README.write_text(new, encoding="utf-8")
 
@@ -536,8 +543,7 @@ def main():
     render_languages(repos)
     render_skills()
 
-    version = (days[-1]["date"] if days else date.today().isoformat()).replace("-", "")
-    refresh_readme_versions(version)
+    refresh_readme_versions()
     print(f"Rendered profile cards: {len(days)} contribution days, {total} contributions, {len(repos)} repositories.")
 
 
