@@ -25,21 +25,38 @@ Our team built a prototype to track IV fluid levels and alert nurses when a drip
   <a href="https://raw.githubusercontent.com/hitenborkar1406-ops/Portfolio/main/assets/images/IDEATHON_IMAGE.jpeg"><img width="46.5%" src="https://raw.githubusercontent.com/hitenborkar1406-ops/Portfolio/main/assets/images/IDEATHON_IMAGE.jpeg" alt="Team CYBERSTER receiving the Ideathon prize on stage"></a>
 </p>
 
+## Selected projects
+
+### [Nagpur traffic routing](https://github.com/hitenborkar1406-ops/SMART_TRAFFIC_MANAGEMENT_SYSTEM)
+
+How does the best route across Nagpur change at rush hour? I built a map that compares routes street by street and a FastAPI service that uses XGBoost to predict congestion. The service checks that routing results stay out of the model’s inputs.
+
+[Route calculation](https://github.com/hitenborkar1406-ops/SMART_TRAFFIC_MANAGEMENT_SYSTEM/blob/main/frontend/js/services/routeCalculation.js) · [Prediction service](https://github.com/hitenborkar1406-ops/SMART_TRAFFIC_MANAGEMENT_SYSTEM/blob/main/backend/ml_service/app/service.py)
+
+### [IPL Crunch ’26](https://github.com/hitenborkar1406-ops/IPL_CRUNCH)
+
+Does winning the toss help a team win the match? I turned ball-by-ball Cricsheet data into match summaries with pandas, then compared outcomes across the powerplay, middle overs and death overs.
+
+[Analysis notebook](https://github.com/hitenborkar1406-ops/IPL_CRUNCH/blob/main/notebooks/ipl_analysis.ipynb) · [Feature engineering](https://github.com/hitenborkar1406-ops/IPL_CRUNCH/blob/main/src/feature_engineering.py)
+
+### [Vehicle rental system](https://github.com/hitenborkar1406-ops/VEHICLE-RENTAL-SYSTEM)
+
+I built a Flask and SQLite booking system that rejects overlapping reservations and releases dates after cancellation. The pytest suite covers cases like same-day rentals and vehicles under maintenance.
+
+[Booking rules](https://github.com/hitenborkar1406-ops/VEHICLE-RENTAL-SYSTEM/blob/main/repositories/bookings.py) · [Booking tests](https://github.com/hitenborkar1406-ops/VEHICLE-RENTAL-SYSTEM/blob/main/tests/test_bookings.py)
+
+### [The Blind Spot](https://github.com/hitenborkar1406-ops/PROMPTWARS)
+
+A browser prototype for questioning a decision before you commit to it. I used vanilla JavaScript and simulated responses to show how prompts can expose assumptions and overlooked alternatives.
+
+[Explore the interaction logic](https://github.com/hitenborkar1406-ops/PROMPTWARS/blob/main/app.js)
+
 <h2 align="center">GitHub Activity</h2>
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/activity.svg?v=20261212" width="100%" alt="Monthly contributions, longest streak, active days and busiest day"/>
   <br/><br/>
   <img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/heatmap.svg?v=20261212" width="100%" alt="Contribution heatmap for the last 52 weeks"/>
-</div>
-
-<h2 align="center">Featured Engineering Projects</h2>
-
-<div align="center">
-  <a href="https://github.com/hitenborkar1406-ops/SMART_TRAFFIC_MANAGEMENT_SYSTEM"><img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/repo-traffic.svg?v=20261212" width="49%" alt="Smart Traffic Management — React, FastAPI, XGBoost, Leaflet"/></a>
-  <a href="https://github.com/hitenborkar1406-ops/IPL_CRUNCH"><img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/repo-ipl.svg?v=20261212" width="49%" alt="IPL Crunch ’26 — Python, Pandas, Plotly, SciPy"/></a>
-  <a href="https://github.com/hitenborkar1406-ops/PROMPTWARS"><img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/repo-blindspot.svg?v=20261212" width="49%" alt="The Blind Spot — JavaScript, HTML, CSS"/></a>
-  <a href="https://github.com/hitenborkar1406-ops/VEHICLE-RENTAL-SYSTEM"><img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/repo-rental.svg?v=20261212" width="49%" alt="Vehicle Rental System — Python, Flask, SQLite, pytest"/></a>
 </div>
 
 <h2 align="center">Code Distribution</h2>

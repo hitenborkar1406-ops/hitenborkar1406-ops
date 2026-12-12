@@ -440,46 +440,6 @@ def render_languages(repos):
     save("languages.svg", W, H, "Programming language distribution", body)
 
 
-def render_repo_cards(repos):
-    items = [
-        ("repo-traffic.svg", "SMART_TRAFFIC_MANAGEMENT_SYSTEM", "Smart Traffic Management", "Traffic forecasting and alternate routing for Nagpur.", "React · FastAPI · XGBoost · Leaflet"),
-        ("repo-ipl.svg", "IPL_CRUNCH", "IPL Crunch ’26", "Ball-by-ball insights from Cricsheet IPL data.", "Python · Pandas · Plotly · SciPy"),
-        ("repo-blindspot.svg", "PROMPTWARS", "The Blind Spot", "AI-assisted exploration of assumptions and biases.", "JavaScript · HTML · CSS"),
-        ("repo-rental.svg", "VEHICLE-RENTAL-SYSTEM", "Vehicle Rental System", "Flask rental platform with tested booking rules.", "Python · Flask · SQLite · pytest"),
-    ]
-    for i, (file, key, title, desc, stack) in enumerate(items, 1):
-        data = repos.get(key, {})
-        stars, forks = int(data.get("stargazers_count", 0)), int(data.get("forks_count", 0))
-        try:
-            updated = datetime.fromisoformat(data.get("updated_at", "").replace("Z", "+00:00")).strftime("%b %Y")
-        except (ValueError, TypeError, AttributeError):
-            updated = "—"
-        ox, oy = 10, 10  # card origin inside the canvas (the margin is the gap between cards)
-        body = (
-            panel(580, 216, 22, ox, oy, glow=(ox + 560, oy + 10, 280, YELLOW, 0.30))
-            + icon_tile(ox + 24, oy + 22, 46, "folder-git-2", 24)
-            + t(ox + 556, oy + 52, f"FEATURED · {i:02d}", 15, DIM, 700, "end", ls=2)
-            + t(ox + 24, oy + 104, title, 28, INK, 800)
-            + t(ox + 24, oy + 130, desc, 16, MUTED, 500)
-        )
-        cx = ox + 24
-        for tech in stack.split(" · "):
-            w = tw(tech, 14, bold=True) + 26
-            body += (
-                f'<rect x="{cx:.0f}" y="{oy + 146}" width="{w:.0f}" height="28" rx="14" fill="{RAISED}" stroke="{LINE}"/>'
-                + t(round(cx + w / 2), oy + 165, tech, 14, SOFT, 700, "middle")
-            )
-            cx += w + 8
-        fy = oy + 200
-        sx = ox + 24
-        body += lucide("star", sx, fy - 14, 16, OLIVE) + t(sx + 22, fy, stars, 16, INK, 700)
-        fx = sx + 22 + tw(str(stars), 16, True) + 22
-        body += lucide("git-fork", fx, fy - 14, 16, OLIVE) + t(fx + 22, fy, forks, 16, INK, 700)
-        ux = fx + 22 + tw(str(forks), 16, True) + 22
-        body += lucide("clock", ux, fy - 14, 16, MUTED) + t(ux + 22, fy, f"Updated {updated}", 16, MUTED, 500)
-        save(file, 600, 236, title, body)
-
-
 SKILL_GROUPS = [
     ("LANGUAGES", "code-xml", [
         ("C", "brand", "c"), ("C++", "brand", "cplusplus"), ("Python", "brand", "python"),
@@ -567,7 +527,6 @@ def main():
     render_hero()
     render_activity(total, len(days), active, current, best, busiest, monthly)
     render_heatmap(days, total)
-    render_repo_cards(repos)
     render_languages(repos)
     render_skills()
 
