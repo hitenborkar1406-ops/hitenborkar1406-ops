@@ -2,11 +2,12 @@
 
 <img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/hero.svg?v=20261212" width="100%" alt="Hiten Borkar · Software developer · Nagpur, India"/>
 
-<a href="https://hitenborkar1406-ops.github.io/Portfolio/"><img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/nav-portfolio.svg?v=20261212" width="24%" alt="Portfolio"/></a>
-<a href="https://www.linkedin.com/in/hiten-borkar-153a29326"><img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/nav-linkedin.svg?v=20261212" width="24%" alt="LinkedIn"/></a>
-<a href="https://leetcode.com/u/Hiten-1406/"><img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/nav-leetcode.svg?v=20261212" width="24%" alt="LeetCode"/></a>
-<a href="mailto:hitenborkar1406@gmail.com"><img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/nav-email.svg?v=20261212" width="24%" alt="Email"/></a>
-
+<p>
+  <a href="https://hitenborkar1406-ops.github.io/Portfolio/"><strong>Portfolio</strong></a> ·
+  <a href="https://www.linkedin.com/in/hiten-borkar-153a29326">LinkedIn</a> ·
+  <a href="https://leetcode.com/u/Hiten-1406/">LeetCode</a> ·
+  <a href="mailto:hitenborkar1406@gmail.com">Email</a>
+</p>
 </div>
 
 <h2 align="center">About Me</h2>

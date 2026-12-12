@@ -261,23 +261,6 @@ def render_hero():
     save("hero.svg", 1200, 350, "Hiten Borkar · Software developer · Nagpur, India", body)
 
 
-def render_nav():
-    items = [
-        ("nav-portfolio.svg", "Portfolio", lambda x, y: lucide("globe", x, y, 24, YELLOW)),
-        ("nav-linkedin.svg", "LinkedIn", lambda x, y: brand("linkedin", x, y, 24, YELLOW)),
-        ("nav-leetcode.svg", "LeetCode", lambda x, y: brand("leetcode", x, y, 24, YELLOW)),
-        ("nav-email.svg", "Email", lambda x, y: lucide("mail", x, y, 24, YELLOW)),
-    ]
-    for file, label, icon in items:
-        start = 6.5 + (159 - (24 + 12 + tw(label, 18, bold=True))) / 2  # centre icon + label in the pill
-        body = (
-            f'<rect x="6.5" y="6.5" width="159" height="43" rx="21.5" fill="url(#olive)" stroke="#4A4D30"/>'
-            + icon(round(start, 1), 16)
-            + t(round(start + 36, 1), 34.5, label, 18, CREAM, 700)
-        )
-        save(file, 172, 56, label, body)
-
-
 def render_tiles():
     # The three tiles mirror the palette itself: sand (main), olive (second), yellow (accent).
     tiles = [
@@ -649,7 +632,6 @@ def main():
     repos = read_json(REPOS, {})
 
     render_hero()
-    render_nav()
     render_tiles()
     render_about()
     render_connect()
