@@ -398,7 +398,7 @@ def render_languages(repos):
     for repo in repos.values():
         for language, amount in repo.get("languages", {}).items():
             totals[language] += int(amount)
-    ranked = sorted(totals.items(), key=lambda kv: kv[1], reverse=True)
+    ranked = sorted(totals.items(), key=lambda kv: (-kv[1], kv[0]))
     grand = sum(totals.values()) or 1
     shown = ranked[:7]
     rest = sum(v for _, v in ranked[7:])
@@ -412,8 +412,8 @@ def render_languages(repos):
     body = (
         panel(W, H, 26, glow=(1100, 20, 400, YELLOW, 0.28))
         + lucide("code-xml", 48, 38, 22, OLIVE)
-        + t(82, 55, "CODE DISTRIBUTION · FEATURED PUBLIC REPOSITORIES", 16, MUTED, 700, ls=2.5)
-        + t(48, 108, "The code behind the work", 32, INK, 800)
+        + t(82, 55, "LANGUAGES · SELECTED REPOSITORIES", 16, MUTED, 700, ls=2.5)
+        + t(48, 108, "Share of code by file size", 32, INK, 800)
         + t(1152, 108, str(len(totals)), 44, OLIVE, 800, "end")
         + t(1152, 132, "LANGUAGES DETECTED", 15, MUTED, 700, "end", ls=2)
     )
@@ -427,7 +427,7 @@ def render_languages(repos):
     cursor = bx
     for i, (name, amount) in enumerate(shown):
         w = bw * amount / grand
-        body += f'<rect x="{cursor:.1f}" y="150" width="{max(w - 2, 1):.1f}" height="18" fill="{color(i, name)}" class="sweep" style="animation-delay:{0.2 + i * 0.12:.2f}s"/>'
+        body += f'<rect x="{cursor:.2f}" y="150" width="{w:.2f}" height="18" fill="{color(i, name)}" class="sweep" style="animation-delay:{0.2 + i * 0.12:.2f}s"/>'
         cursor += w
     body += "</g>"
 
@@ -440,7 +440,8 @@ def render_languages(repos):
             + t(round(cx + 22, 1), cy, name, 18, INK, 600)
             + t(round(cx + col_w - 28, 1), cy, f"{100 * amount / grand:.1f}%", 17, MUTED, 600, "end")
         )
-    save("languages.svg", W, H, "Programming language distribution", body)
+    summary = ", ".join(f"{name} {100 * amount / grand:.1f}%" for name, amount in shown)
+    save("languages.svg", W, H, f"Share by code size — {summary}", body)
 
 
 SKILL_GROUPS = [
