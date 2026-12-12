@@ -329,7 +329,7 @@ def render_heatmap(days, total):
     first = win_start - timedelta(days=(win_start.weekday() + 1) % 7)  # back up to a Sunday
     counts = {d["date"]: int(d.get("contributionCount", 0)) for d in days}
     level = level_fn(list(counts.values()))
-    peak_day = max(counts, key=counts.get) if counts else None
+    peak_day = max(counts, key=counts.get) if total else None
     x0, y0, pitch, cell = 96, 166, 20, 17  # 53 columns end exactly at x=1153
     columns = ((last - first).days + 7) // 7
 
@@ -337,7 +337,7 @@ def render_heatmap(days, total):
         panel(W, H, 26, glow=(1200, -40, 300, YELLOW, 0.14))  # kept faint so yellow cells stay crisp
         + icon_tile(48, 38, 36, "calendar-days", 20)
         + t(98, 66, "Contribution calendar", 32, INK, 800)
-        + t(48, 108, "LAST 365 DAYS · REFRESHED DAILY", 15, MUTED, 700, ls=2)
+        + t(48, 108, f"{win_start:%d %b %Y} – {last:%d %b %Y}".upper(), 15, MUTED, 700, ls=2)
         + t(1152, 70, f"{total:,}", 52, OLIVE, 800, "end")
         + t(1152, 104, "CONTRIBUTIONS", 15, MUTED, 700, "end", ls=2)
         + f'<path d="M48 126H1152" stroke="{LINE}"/>'
@@ -372,13 +372,13 @@ def render_heatmap(days, total):
             if key == peak_day and count > 0:
                 peak_cell = (x, y)
     if peak_cell:
-        body += f'<rect x="{peak_cell[0] - 2.5}" y="{peak_cell[1] - 2.5}" width="{cell + 5}" height="{cell + 5}" rx="6" fill="none" stroke="{INK}" stroke-width="2" class="pulse"/>'
+        body += f'<rect x="{peak_cell[0] - 2.5}" y="{peak_cell[1] - 2.5}" width="{cell + 5}" height="{cell + 5}" rx="6" fill="none" stroke="{INK}" stroke-width="2"/>'
 
     fy = 348
     if peak_day:
         pd = datetime.strptime(peak_day, "%Y-%m-%d").strftime("%d %b %Y").upper()
         body += (
-            f'<rect x="48" y="{fy - 14}" width="17" height="17" rx="4" fill="{HEAT[4]}" stroke="{INK}" stroke-width="2"/>'
+            f'<rect x="48" y="{fy - 14}" width="17" height="17" rx="4" fill="{HEAT[level(counts[peak_day])]}" stroke="{INK}" stroke-width="2"/>'
             + t(76, fy, f"PEAK DAY · {pd} · {counts[peak_day]} CONTRIBUTIONS", 15, SOFT, 700, ls=1.5)
         )
     lx = 1152 - tw("More", 15, True) - 14 - (5 * pitch - 3)
@@ -386,7 +386,10 @@ def render_heatmap(days, total):
     for j, color in enumerate(HEAT):
         body += f'<rect x="{lx + j * pitch:.1f}" y="{fy - 14}" width="{cell}" height="{cell}" rx="4" fill="{color}"/>'
     body += t(1152, fy, "More", 15, MUTED, 600, "end")
-    save("heatmap.svg", W, H, "GitHub contribution heatmap — last 365 days", body)
+    summary = f"{total:,} contributions from {win_start:%d %b %Y} to {last:%d %b %Y}."
+    if peak_day:
+        summary += f" Peak of {counts[peak_day]} on {pd}."
+    save("heatmap.svg", W, H, summary, body)
 
 
 def render_languages(repos):
