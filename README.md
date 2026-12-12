@@ -73,12 +73,12 @@ I’m practicing [data structures and algorithms](https://github.com/hitenborkar
 
 ## GitHub activity
 
-<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/activity.svg?v=43868980465f" width="100%" alt="584 contributions on 91 of 365 days. Longest streak of 69 days.">
+<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/activity.svg?v=3a7ea4bf1285" width="100%" alt="585 contributions on 92 of 365 days. Longest streak of 70 days.">
 
 <details>
 <summary>Contribution calendar and language breakdown</summary>
 
-<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/heatmap.svg?v=13bd970ee265" width="100%" alt="584 contributions from 13 Dec 2025 to 12 Dec 2026. Peak of 86 on 10 NOV 2026.">
+<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/heatmap.svg?v=abafbbcbca39" width="100%" alt="585 contributions from 13 Dec 2025 to 12 Dec 2026. Peak of 86 on 10 NOV 2026.">
 
 Language percentages reflect bytes of code in the four selected project repositories.
 
