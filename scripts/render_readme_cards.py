@@ -2,14 +2,10 @@
 """Render the profile README cards (SVG) from GitHub contribution + repo data.
 
 Inputs : data/contributions.json, data/repos.json, assets/hero-anime.jpg, assets/icons/*
-Outputs: cards/*.svg, and the `?v=` cache-busters on card URLs inside README.md
+Outputs: cards/*.svg and the corresponding alt text and image URLs in README.md
 
-Design notes
-- Palette follows a 60 / 30 / 10 rule: Desert Sand (main), Olive Drab (second),
-  Signal Yellow (accent). Panels are self-contained, so they look the same on
-  GitHub's light and dark themes. Nothing is fetched at view time (icons are embedded).
-- Cards that sit side by side carry their own transparent margin, so spacing
-  between them is part of the artwork instead of depending on HTML whitespace.
+Each SVG includes its own colours, icons and fonts or system font fallbacks.
+The profile text and project links stay in Markdown so they reflow on mobile.
 """
 import base64
 import hashlib
@@ -30,7 +26,7 @@ REPOS = ROOT / "data" / "repos.json"
 WINDOW = 365  # every card reports the same fixed 365-day window
 
 # ── Theme: Desert Sand 60 / Olive Drab 30 / Signal Yellow 10 ─────────────────
-SAND, OLIVE, YELLOW = "#D8C3A0", "#5B5E3C", "#FFD21F"
+OLIVE, YELLOW = "#5B5E3C", "#FFD21F"
 INK, SOFT, MUTED, DIM = "#2B2A1C", "#454330", "#4E4930", "#5C563B"
 CREAM = "#F3EAD6"  # text on olive
 LINE, RAISED = "#BDA980", "#E8DBC2"
@@ -43,22 +39,16 @@ STYLE = (
     "@keyframes sweep{from{transform:scaleX(0)}to{transform:scaleX(1)}}"
     "@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}"
     "@keyframes fade{from{opacity:0}to{opacity:1}}"
-    "@keyframes pulse{0%,100%{opacity:1}50%{opacity:.2}}"
-    "@keyframes breathe{0%,100%{opacity:.35}50%{opacity:.75}}"
     ".grow{transform-box:fill-box;transform-origin:50% 100%;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}"
     ".sweep{transform-box:fill-box;transform-origin:0 50%;animation:sweep .8s cubic-bezier(.2,.7,.2,1) both}"
     ".pop{transform-box:fill-box;transform-origin:50% 50%;animation:pop .45s ease-out both}"
     ".fade{animation:fade .5s ease-out both}"
-    ".pulse{animation:pulse 1.8s ease-in-out infinite}"
-    ".breathe{animation:breathe 4.5s ease-in-out infinite}"
     "@media(prefers-reduced-motion:reduce){*{animation:none!important}}"
 )
 
 DEFS = (
     '<linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E7D8BB"/><stop offset="1" stop-color="#D2BA94"/></linearGradient>'
     '<linearGradient id="olive" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6C704A"/><stop offset="1" stop-color="#4C4F31"/></linearGradient>'
-    '<linearGradient id="yellow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE266"/><stop offset="1" stop-color="#F5C500"/></linearGradient>'
-    f'<linearGradient id="brand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{OLIVE}"/><stop offset="1" stop-color="{YELLOW}"/></linearGradient>'
 )
 
 # Earthy language colors that sit well on the palette (still distinguishable).
@@ -130,9 +120,6 @@ def panel(w, h, r=24, x=0, y=0, glow=None, fill="url(#panel)", stroke=LINE, shee
     return out
 
 
-_uid = [0]
-
-
 def _inner(raw):
     raw = re.sub(r"<!--.*?-->", "", raw, flags=re.S)
     raw = re.sub(r"<title>.*?</title>", "", raw, flags=re.S)
@@ -158,8 +145,7 @@ def brand(name, x, y, size, fill=None):
     inner = _inner(raw)
     for old, new in RECOLOR.get(name, {}).items():
         inner = inner.replace(old, new)
-    _uid[0] += 1
-    p = f"i{_uid[0]}-"  # ids must stay unique inside one SVG document
+    p = f"{name}-{x}-{y}-"  # distinguish embedded icon IDs without relying on render order
     inner = re.sub(r'id="([^"]+)"', lambda m: f'id="{p}{m.group(1)}"', inner)
     inner = re.sub(r"url\(#([^)]+)\)", lambda m: f"url(#{p}{m.group(1)})", inner)
     inner = re.sub(r'href="#([^"]+)"', lambda m: f'href="#{p}{m.group(1)}"', inner)
@@ -474,7 +460,7 @@ def render_skills():
     chip_h, chip_gap = 46, 10
     layouts = []
     for title, icon, skills in SKILL_GROUPS:
-        x, y, rows, row = 0.0, 0.0, [], []
+        x, y, row = 0.0, 0.0, []
         for label, kind, name in skills:
             w = 16 + 22 + 10 + tw(label, 17, bold=True) + 18
             if x and x + w > col_w:
