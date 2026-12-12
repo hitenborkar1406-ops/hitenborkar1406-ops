@@ -261,29 +261,6 @@ def render_hero():
     save("hero.svg", 1200, 350, "Hiten Borkar · Software developer · Nagpur, India", body)
 
 
-def render_tiles():
-    # The three tiles mirror the palette itself: sand (main), olive (second), yellow (accent).
-    tiles = [
-        ("build.svg", "BUILD", "Software & systems", "01", "code-xml", dict(
-            fill="url(#panel)", stroke=LINE, tile="url(#olive)", glyph=YELLOW, label=OLIVE, title=INK, foot=MUTED, arrow=OLIVE, num=DIM)),
-        ("data.svg", "DATA", "ML & analytics", "02", "brain-circuit", dict(
-            fill="url(#olive)", stroke="#4A4D30", tile=YELLOW, glyph=OLIVE, label=YELLOW, title=CREAM, foot="#D9D2B8", arrow=YELLOW, num="#D6D9AE")),
-        ("explore.svg", "EXPLORE", "Ideas & research", "03", "compass", dict(
-            fill="url(#yellow)", stroke="#D9AA00", tile="url(#olive)", glyph=YELLOW, label=OLIVE, title=INK, foot=SOFT, arrow=INK, num="#6B5000")),
-    ]
-    for file, label, subtitle, num, icon, c in tiles:
-        body = (
-            panel(380, 190, 22, 10, 10, fill=c["fill"], stroke=c["stroke"])
-            + icon_tile(34, 34, 52, icon, 28, fill=c["tile"], glyph=c["glyph"])
-            + t(366, 76, num, 30, c["num"], 800, "end")
-            + t(34, 120, label, 17, c["label"], 700, mono=True, ls=2.5)
-            + t(34, 154, subtitle, 28, c["title"], 800)
-            + t(34, 185, "Explore projects", 18, c["foot"], 600)
-            + lucide("arrow-up-right", 34 + tw("Explore projects", 18, bold=True) + 6, 168, 20, c["arrow"])
-        )
-        save(file, 400, 210, f"{label} — {subtitle}", body)
-
-
 def render_activity(total, days_count, active, current, best, busiest, monthly):
     W, H = 1200, 448
     keys = sorted(monthly) or [(date.today() - timedelta(days=30 * i)).strftime("%Y-%m") for i in range(11, -1, -1)]
@@ -588,7 +565,6 @@ def main():
     repos = read_json(REPOS, {})
 
     render_hero()
-    render_tiles()
     render_activity(total, len(days), active, current, best, busiest, monthly)
     render_heatmap(days, total)
     render_repo_cards(repos)

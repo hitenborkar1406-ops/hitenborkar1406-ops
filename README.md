@@ -12,13 +12,12 @@
 
 I’m a **computer science student at Ramdeobaba University** in Nagpur, graduating in 2028. I build software that helps people make decisions, from choosing a less congested route across my city to spotting when an IV drip needs attention.
 
-<h2 align="center">Engineering &amp; Exploration</h2>
+## Smart IV drip monitor
 
-<div align="center">
-  <a href="https://github.com/hitenborkar1406-ops/SMART_TRAFFIC_MANAGEMENT_SYSTEM"><img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/build.svg?v=20261212" width="32%" alt="Build — Software and systems"/></a>
-  <a href="https://github.com/hitenborkar1406-ops/IPL_CRUNCH"><img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/data.svg?v=20261212" width="32%" alt="Data — ML and analytics"/></a>
-  <a href="https://github.com/hitenborkar1406-ops/PROMPTWARS"><img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/explore.svg?v=20261212" width="32%" alt="Explore — Ideas and research"/></a>
-</div>
+Our team built a prototype to track IV fluid levels and alert nurses when a drip needs attention. I worked on the ESP32 firmware and used MQTT to send sensor readings to the nurses’ station.
+
+- **2nd place · Hacksagon 2026** — Team Bandwidth Biotics demonstrated the prototype at ABV-IIITM’s national hackathon, which drew over 2,100 participants.
+- **2nd runner-up · RCOEM TBI Ideathon** — I presented our automatic valve shutoff design to the judges. Team CYBERSTER received a ₹5,000 prize.
 
 <h2 align="center">GitHub Activity</h2>
 
