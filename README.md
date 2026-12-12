@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/hero.svg?v=20261212" width="100%" alt="Hiten Borkar — Engineering software with real-world impact"/>
+<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/hero.svg?v=20261212" width="100%" alt="Hiten Borkar · Software developer · Nagpur, India"/>
 
 <a href="https://hitenborkar1406-ops.github.io/Portfolio/"><img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/nav-portfolio.svg?v=20261212" width="24%" alt="Portfolio"/></a>
 <a href="https://www.linkedin.com/in/hiten-borkar-153a29326"><img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/nav-linkedin.svg?v=20261212" width="24%" alt="LinkedIn"/></a>

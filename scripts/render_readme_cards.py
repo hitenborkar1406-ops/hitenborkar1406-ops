@@ -224,59 +224,41 @@ def level_fn(values):
 
 
 # ── Cards ────────────────────────────────────────────────────────────────────
-def render_hero(total, active, best):
-    photo = ROOT / "assets" / "hero-anime.webp"
-    if not photo.exists():
-        raise FileNotFoundError(f"Missing hero portrait image: {photo}")
-    b64 = base64.b64encode(photo.read_bytes()).decode("ascii")
-    W, H = 1200, 520
-    px, py, ps = 836, 110, 300  # portrait
-
-    chips, cx = "", 64
-    for label in ("Full-stack", "Applied ML", "Data"):
-        w = tw(label, 17, bold=True) + 40
-        chips += (
-            f'<rect x="{cx}" y="309" width="{w:.0f}" height="42" rx="21" fill="{RAISED}" stroke="{LINE}"/>'
-            + t(cx + w / 2, 336, label, 17, SOFT, 600, "middle")
-        )
-        cx += w + 12
-
-    stats = ""
-    for i, (value, label) in enumerate(((f"{total:,}", "LAST 365 DAYS"), (str(active), "ACTIVE DAYS"), (f"{best}", "LONGEST STREAK"))):
-        x = 64 + i * 232
-        stats += t(x, 446, value, 40, INK, 800) + t(x, 474, label, 15, MUTED, 600, mono=True, ls=1.5)
-    for x in (280, 512):
-        stats += f'<path d="M{x} 418V478" stroke="{LINE}"/>'
-
-    line2 = "with real-world impact."
-    hl_w = tw(line2, 52, bold=True) * 0.83  # measured: estimate runs ~17% wide for 52px bold
-
+def render_hero():
+    """Use the profile portrait and a route motif inspired by the Nagpur project."""
+    portrait = base64.b64encode((ROOT / "assets" / "hero-anime.webp").read_bytes()).decode("ascii")
     body = (
-        f'<defs><clipPath id="hero-clip"><rect width="{W}" height="{H}" rx="28"/></clipPath>'
-        f'<clipPath id="portrait-clip"><rect x="{px}" y="{py}" width="{ps}" height="{ps}" rx="26"/></clipPath>'
-        f'<pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="{OLIVE}" fill-opacity=".16"/></pattern>'
-        f'<radialGradient id="g1" cx="1010" cy="150" r="340" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="{YELLOW}" stop-opacity=".55"/><stop offset="1" stop-color="{YELLOW}" stop-opacity="0"/></radialGradient>'
-        f'<radialGradient id="g2" cx="120" cy="560" r="380" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="{OLIVE}" stop-opacity=".22"/><stop offset="1" stop-color="{OLIVE}" stop-opacity="0"/></radialGradient>'
-        f'<radialGradient id="g3" cx="160" cy="20" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".45"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>'
-        f'<filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter></defs>'
-        f'<g clip-path="url(#hero-clip)"><rect width="{W}" height="{H}" fill="url(#panel)"/>'
-        f'<rect width="{W}" height="{H}" fill="url(#dots)"/><rect width="{W}" height="{H}" fill="url(#g3)"/>'
-        f'<rect width="{W}" height="{H}" fill="url(#g1)"/><rect width="{W}" height="{H}" fill="url(#g2)"/></g>'
-        f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="28" fill="none" stroke="{LINE}"/>'
-        f'<rect x="64" y="66" width="28" height="4" rx="2" fill="{OLIVE}"/>'
-        + t(106, 74, "HITEN BORKAR · ENGINEERING PORTFOLIO", 16, OLIVE, 700, ls=3)
-        + t(64, 168, "Engineering software", 52, INK, 800)
-        + f'<rect x="58" y="206" width="{hl_w + 12:.0f}" height="26" rx="8" fill="{YELLOW}" fill-opacity=".9" class="sweep" style="animation-delay:.5s"/>'
-        + t(64, 236, line2, 52, OLIVE, 800)
-        + t(64, 292, "Computer Science Engineer", 22, SOFT, 600)
-        + chips
-        + f'<path d="M64 392H760" stroke="{LINE}"/>'
-        + stats
-        + f'<rect x="{px}" y="{py}" width="{ps}" height="{ps}" rx="26" fill="{YELLOW}" opacity=".6" filter="url(#blur)" class="breathe"/>'
-        f'<rect x="{px - 5}" y="{py - 5}" width="{ps + 10}" height="{ps + 10}" rx="31" fill="none" stroke="{OLIVE}" stroke-width="3"/>'
-        f'<image x="{px}" y="{py}" width="{ps}" height="{ps}" preserveAspectRatio="xMidYMid slice" clip-path="url(#portrait-clip)" href="data:image/webp;base64,{b64}"/>'
+        '<defs>'
+        '<clipPath id="banner"><rect width="1200" height="350" rx="30"/></clipPath>'
+        '<clipPath id="avatar"><circle cx="981" cy="175" r="134"/></clipPath>'
+        '<linearGradient id="sky" x1="0" y1="0" x2="1" y2=".5">'
+        '<stop stop-color="#19231f"/><stop offset="1" stop-color="#40492e"/></linearGradient>'
+        '<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">'
+        '<path d="M0 32V0H32" fill="none" stroke="#DADDB4" stroke-opacity=".11"/></pattern>'
+        '</defs>'
+        '<g clip-path="url(#banner)">'
+        '<rect width="1200" height="350" fill="url(#sky)"/>'
+        '<rect x="600" width="600" height="350" fill="url(#grid)"/>'
+        '<g fill="none" stroke="#CBD6A0" stroke-width="2" opacity=".26">'
+        '<path d="M473 370L724 119H812L956 -25M713 370L891 192V52L970 -27"/>'
+        '<path d="M612 -10L824 202H1192M524 365L750 139H834L1040 345"/>'
+        '<path d="M766 -20V63L906 203H1210M990 360L1214 136M1052 -10L1220 158"/>'
+        '<circle cx="981" cy="175" r="183"/><circle cx="981" cy="175" r="207"/>'
+        '</g>'
+        '<path d="M550 360L661 249H743L817 175H1143L1215 103" stroke="#FFD21F" '
+        'stroke-width="5" stroke-linejoin="round" fill="none"/>'
+        '<g fill="#253127" stroke="#FFD21F" stroke-width="4">'
+        '<circle cx="661" cy="249" r="8"/><circle cx="743" cy="249" r="8"/>'
+        '<circle cx="1143" cy="175" r="8"/></g>'
+        '<circle cx="981" cy="175" r="145" fill="#233025" stroke="#F3EAD6" stroke-width="2"/>'
+        f'<image x="847" y="41" width="268" height="268" clip-path="url(#avatar)" '
+        f'xlink:href="data:image/webp;base64,{portrait}"/>'
+        '</g>'
+        + t(58, 82, "NAGPUR, INDIA", 23, YELLOW, 700, ls=4)
+        + t(54, 193, "Hiten Borkar", 94, CREAM, 800, ls=-3)
+        + t(60, 259, "Software developer", 36, "#DFE6CB", 500)
     )
-    save("hero.svg", W, H, "Hiten Borkar — Engineering software with real-world impact", body)
+    save("hero.svg", 1200, 350, "Hiten Borkar · Software developer · Nagpur, India", body)
 
 
 def render_nav():
@@ -666,7 +648,7 @@ def main():
     total = sum(counts.values())  # always equals the sum of the days shown
     repos = read_json(REPOS, {})
 
-    render_hero(total, active, best)
+    render_hero()
     render_nav()
     render_tiles()
     render_about()
