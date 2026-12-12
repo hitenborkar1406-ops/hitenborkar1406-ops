@@ -347,6 +347,50 @@ def render_about():
     save("about.svg", W, H, "I’m Hiten, a CS student in Nagpur. I work on city routing, IPL analytics and connected devices using React, FastAPI, Flask, pandas, XGBoost, Plotly, ESP32 and MQTT.", body)
 
 
+def render_achievements():
+    """Three tiles (sand / olive / yellow, the palette's 60-30-10) for the project and its two awards."""
+    W, H = 1200, 392
+    tile_w, gap, x0, y0, tile_h = 352, 24, 48, 112, 244
+    tiles = [
+        dict(icon="droplets", label="PROJECT", lines=[("Smart IV Drip", 28, 800, 184), ("Monitoring System", 28, 800, 264)],
+             sub=[("ESP32 and MQTT send fluid-level", 257), ("readings to the nurses’ station", 232), ("and trigger alerts.", 136)],
+             fill="url(#panel)", stroke=LINE, tile="url(#olive)", glyph=YELLOW, labelc=OLIVE, head=INK, subc=MUTED),
+        dict(icon="trophy", label="2ND PLACE", lines=[("Hacksagon 2026", 28, 800, None)],
+             big=("2nd place", 40, 800, 193, YELLOW), name=("Hacksagon 2026", 24, 700, 200), sub=[("ABV-IIITM", 84)],
+             fill="url(#olive)", stroke="#4A4D30", tile=YELLOW, glyph=OLIVE, labelc=YELLOW, head=CREAM, subc="#F9F1D9"),
+        dict(icon="medal", label="2ND RUNNER-UP", big=("2nd runner-up", 40, 800, 287, INK), name=("RCOEM TBI Ideathon", 24, 700, 243),
+             sub=[("₹5,000 team prize", 149)],
+             fill="url(#yellow)", stroke="#D9AA00", tile="url(#olive)", glyph=YELLOW, labelc=OLIVE, head=INK, subc=SOFT),
+    ]
+    body = (
+        panel(W, H, 26, glow=(1100, 20, 420, YELLOW, 0.22))
+        + icon_tile(48, 36, 44, "trophy", 24)
+        + t(108, 66, "ACHIEVEMENTS", 16, OLIVE, 700, mono=True, ls=3)
+        + f'<path d="M48 96H1152" stroke="{LINE}"/>'
+    )
+    for i, c in enumerate(tiles):
+        x = x0 + i * (tile_w + gap)
+        body += panel(tile_w, tile_h, 20, x, y0, fill=c["fill"], stroke=c["stroke"], sheen=c["fill"] != "url(#olive)")
+        body += icon_tile(x + 24, y0 + 22, 48, c["icon"], 26, fill=c["tile"], glyph=c["glyph"])
+        body += t(x + tile_w - 24, y0 + 53, c["label"], 14, c["labelc"], 700, "end", mono=True, ls=2)
+        if "big" in c:
+            text, size, wt, fit, color = c["big"]
+            body += t(x + 24, y0 + 124, text, size, color, wt, fit=fit)
+            text, size, wt, fit = c["name"]
+            body += t(x + 24, y0 + 160, text, size, c["head"], wt, fit=fit)
+            sy = y0 + 198
+        else:
+            for j, (text, size, wt, fit) in enumerate(c["lines"]):
+                body += t(x + 24, y0 + 112 + j * 32, text, size, c["head"], wt, fit=fit)
+            sy = y0 + 178
+        for j, (text, fit) in enumerate(c["sub"]):
+            size = 16 if len(c["sub"]) > 1 else 17
+            body += t(x + 24, sy + j * 22, text, size, c["subc"], 500 if len(c["sub"]) > 1 else 600, fit=fit)
+    save("achievements.svg", W, H,
+         "Achievements: Smart IV Drip Monitoring System, built with an ESP32 and MQTT to send fluid-level readings to the nurses’ station and trigger alerts. "
+         "2nd place at Hacksagon 2026 (ABV-IIITM). 2nd runner-up at the RCOEM TBI Ideathon, with a ₹5,000 team prize.", body)
+
+
 def render_connect():
     W, H = 1200, 210
     email = "hitenborkar1406@gmail.com"
@@ -695,6 +739,7 @@ def main():
     render_tiles()
     render_repo_cards(repos)
     render_connect()
+    render_achievements()
     render_activity(total, len(days), active, current, best, busiest, monthly)
     render_heatmap(days, total)
     render_languages(repos)
