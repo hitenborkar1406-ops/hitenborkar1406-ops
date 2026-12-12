@@ -64,6 +64,13 @@ A browser prototype for questioning a decision before you commit to it. I used v
 
 </details>
 
+## C++ practice
+
+I’m practicing [data structures and algorithms](https://github.com/hitenborkar1406-ops/DSA). Two takes on binary search show how the same idea changes with the input.
+
+- [Rotated array](https://github.com/hitenborkar1406-ops/DSA/blob/main/33-search-in-rotated-sorted-array/search-in-rotated-sorted-array.cpp) — Find the sorted half before deciding which side to discard.
+- [Sorted matrix](https://github.com/hitenborkar1406-ops/DSA/blob/main/74-search-a-2d-matrix/search-a-2d-matrix.cpp) — Use division and remainder to map a single search index to a row and column.
+
 <h2 align="center">GitHub Activity</h2>
 
 <div align="center">
