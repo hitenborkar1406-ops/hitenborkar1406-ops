@@ -52,6 +52,12 @@
   <a href="https://github.com/hitenborkar1406-ops/VEHICLE-RENTAL-SYSTEM"><img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/repo-rental.svg?v=9bc62b1329c6" width="49%" alt="Vehicle Rental System — Prevent overlapping bookings and handle cancellations. Python · Flask · SQLite · pytest"/></a>
 </div>
 
+<p align="center">
+  <a href="https://smart-traffic-management-system-pi.vercel.app"><strong>Live demo · Smart Traffic Management</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://hitenborkar1406-ops.github.io/Portfolio/"><strong>Portfolio site</strong></a>
+</p>
+
 <h2 align="center">Code Distribution</h2>
 
 <div align="center">
