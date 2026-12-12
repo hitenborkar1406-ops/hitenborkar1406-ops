@@ -28,6 +28,7 @@ jobs:
       - name: Fetch contribution calendar and repository metrics
         env:
           GH_USERNAME: hitenborkar1406-ops
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p data
           python - <<'PY'
@@ -59,6 +60,9 @@ jobs:
           print(f"Fetched {len(days)} days and {total} contributions for {username}.")
 
           headers = {"User-Agent": "profile-readme-renderer", "Accept": "application/vnd.github+json"}
+          if os.environ.get("GH_TOKEN"):
+              # Authenticated calls get 5,000 requests/hour instead of 60 per shared runner IP.
+              headers["Authorization"] = f"Bearer {os.environ['GH_TOKEN']}"
 
           def github_api(url):
               request = urllib.request.Request(url, headers=headers)
