@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/hero.svg?v=59d1996aa5ff" width="100%" alt="Hiten Borkar · Nagpur, India · Computer Science at Ramdeobaba University, 2028. From traffic maps to IV monitors. 585 contributions, 92 active days, longest streak of 70 days."/>
+<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/hero.svg?v=bad807cd6946" width="100%" alt="Hiten Borkar · Nagpur, India · Computer Science at Ramdeobaba University, 2028. From traffic maps to IV monitors. 585 contributions, 92 active days, longest streak of 70 days."/>
 
 <a href="https://hitenborkar1406-ops.github.io/Portfolio/"><img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/nav-portfolio.svg?v=f0e7edc90227" width="24%" alt="Portfolio"/></a>
 <a href="https://www.linkedin.com/in/hiten-borkar-153a29326"><img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/nav-linkedin.svg?v=fe240d0a652a" width="24%" alt="LinkedIn"/></a>

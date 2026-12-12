@@ -87,8 +87,14 @@ def read_json(path, default):
         return default
 
 
-def t(x, y, s, size=16, fill=INK, w=400, anchor="start", mono=False, ls=0, op=None, extra=""):
-    """Text node. `mono=True` marks small letter-spaced caps labels (rendered bold sans)."""
+def t(x, y, s, size=16, fill=INK, w=400, anchor="start", mono=False, ls=0, op=None, extra="", fit=None):
+    """Text node. `mono=True` marks small letter-spaced caps labels (rendered bold sans).
+
+    `fit` pins the rendered width in px (measured with Inter). GitHub shows the SVG with whatever
+    system font the viewer has, so text that other shapes are aligned to must not depend on it.
+    """
+    if fit:
+        extra += f' textLength="{fit}" lengthAdjust="spacingAndGlyphs"'
     if mono:
         w = max(w, 600)
     a = f' text-anchor="{anchor}"' if anchor != "start" else ""
@@ -242,7 +248,8 @@ def render_hero(total, active, best):
         stats += f'<path d="M{x} 418V478" stroke="{LINE}"/>'
 
     line2 = "to IV monitors."
-    hl_w = tw(line2, 52, bold=True)
+    LINE1_W, LINE2_W, SUB_W = 453, 379, 509  # Inter widths at these sizes; see t(fit=...)
+    hl_w = LINE2_W
 
     body = (
         f'<defs><clipPath id="hero-clip"><rect width="{W}" height="{H}" rx="28"/></clipPath>'
@@ -258,10 +265,10 @@ def render_hero(total, active, best):
         f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="28" fill="none" stroke="{LINE}"/>'
         f'<rect x="64" y="66" width="28" height="4" rx="2" fill="{OLIVE}"/>'
         + t(106, 76, "HITEN BORKAR  ·  NAGPUR, INDIA", 21, OLIVE, 700, ls=2.5)
-        + t(64, 168, "From traffic maps", 52, INK, 800)
+        + t(64, 168, "From traffic maps", 52, INK, 800, fit=LINE1_W)
         + f'<rect x="58" y="206" width="{hl_w + 12:.0f}" height="26" rx="8" fill="{YELLOW}" fill-opacity=".9" class="sweep" style="animation-delay:.5s"/>'
-        + t(64, 236, line2, 52, OLIVE, 800)
-        + t(64, 292, "Computer Science · Ramdeobaba University ’28", 22, SOFT, 600)
+        + t(64, 236, line2, 52, OLIVE, 800, fit=LINE2_W)
+        + t(64, 292, "Computer Science · Ramdeobaba University ’28", 22, SOFT, 600, fit=SUB_W)
         + chips
         + f'<path d="M64 392H760" stroke="{LINE}"/>'
         + stats
