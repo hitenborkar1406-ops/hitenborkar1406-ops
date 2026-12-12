@@ -101,7 +101,14 @@
     "open_issues": 0,
     "watchers": 1,
     "default_branch": "main",
-    "temp_clone_token": null,
+    "permissions": {
+      "admin": false,
+      "maintain": false,
+      "push": false,
+      "triage": false,
+      "pull": false
+    },
+    "temp_clone_token": "",
     "network_count": 0,
     "subscribers_count": 0,
     "languages": {
@@ -216,7 +223,14 @@
     "open_issues": 0,
     "watchers": 0,
     "default_branch": "main",
-    "temp_clone_token": null,
+    "permissions": {
+      "admin": false,
+      "maintain": false,
+      "push": false,
+      "triage": false,
+      "pull": false
+    },
+    "temp_clone_token": "",
     "network_count": 0,
     "subscribers_count": 0,
     "languages": {
@@ -327,7 +341,14 @@
     "open_issues": 0,
     "watchers": 0,
     "default_branch": "main",
-    "temp_clone_token": null,
+    "permissions": {
+      "admin": false,
+      "maintain": false,
+      "push": false,
+      "triage": false,
+      "pull": false
+    },
+    "temp_clone_token": "",
     "network_count": 0,
     "subscribers_count": 0,
     "languages": {
@@ -438,7 +459,14 @@
     "open_issues": 0,
     "watchers": 0,
     "default_branch": "main",
-    "temp_clone_token": null,
+    "permissions": {
+      "admin": false,
+      "maintain": false,
+      "push": false,
+      "triage": false,
+      "pull": false
+    },
+    "temp_clone_token": "",
     "network_count": 0,
     "subscribers_count": 0,
     "languages": {
