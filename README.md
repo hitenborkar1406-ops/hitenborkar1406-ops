@@ -71,19 +71,20 @@ I’m practicing [data structures and algorithms](https://github.com/hitenborkar
 - [Rotated array](https://github.com/hitenborkar1406-ops/DSA/blob/main/33-search-in-rotated-sorted-array/search-in-rotated-sorted-array.cpp) — Find the sorted half before deciding which side to discard.
 - [Sorted matrix](https://github.com/hitenborkar1406-ops/DSA/blob/main/74-search-a-2d-matrix/search-a-2d-matrix.cpp) — Use division and remainder to map a single search index to a row and column.
 
-<h2 align="center">GitHub Activity</h2>
+## GitHub activity
 
-<div align="center">
-  <img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/activity.svg?v=20261212" width="100%" alt="Monthly contributions, longest streak, active days and busiest day"/>
-  <br/><br/>
-  <img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/heatmap.svg?v=20261212" width="100%" alt="Contribution heatmap for the last 52 weeks"/>
-</div>
+<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/activity.svg?v=20261212" width="100%" alt="Monthly contributions, streaks and active days">
 
-<h2 align="center">Code Distribution</h2>
+<details>
+<summary>Contribution calendar and language breakdown</summary>
 
-<div align="center">
-  <img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/languages.svg?v=20261212" width="100%" alt="Programming language distribution across featured repositories"/>
-</div>
+<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/heatmap.svg?v=20261212" width="100%" alt="Daily contributions over the past year">
+
+Language percentages reflect bytes of code in the four selected project repositories.
+
+<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/languages.svg?v=20261212" width="100%" alt="Languages by code size in the four selected projects">
+
+</details>
 
 ## Get in touch
 
