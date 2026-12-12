@@ -26,15 +26,17 @@ REPOS = ROOT / "data" / "repos.json"
 WINDOW = 365  # every card reports the same fixed 365-day window
 
 # ── Theme: Desert Sand 60 / Olive Drab 30 / Signal Yellow 10 ─────────────────
-OLIVE, YELLOW = "#5B5E3C", "#FFD21F"
-INK, SOFT, MUTED, DIM = "#2B2A1C", "#454330", "#4E4930", "#5C563B"
-CREAM = "#F3EAD6"  # text on olive
+OLIVE, YELLOW = "#3E4428", "#FFD21F"
+INK, SOFT, MUTED, DIM = "#242419", "#363523", "#403C27", "#46422D"
+CREAM = "#FFFAE9"  # text on olive
 LINE, RAISED = "#BDA980", "#E8DBC2"
 HEAT = ["#C8B28A", "#B0AC7B", "#878B5E", "#5B5E3C", "#FFD21F"]  # level 0..4
 
 SANS = '-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif'
 STYLE = (
     f"text{{font-family:{SANS}}}"
+    "@keyframes breathe{0%,100%{opacity:.35}50%{opacity:.75}}"
+    ".breathe{animation:breathe 4.5s ease-in-out 2}"
     "@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}"
     "@keyframes sweep{from{transform:scaleX(0)}to{transform:scaleX(1)}}"
     "@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}"
@@ -47,8 +49,9 @@ STYLE = (
 )
 
 DEFS = (
+    '<linearGradient id="yellow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE266"/><stop offset="1" stop-color="#F5C500"/></linearGradient>'
     '<linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E7D8BB"/><stop offset="1" stop-color="#D2BA94"/></linearGradient>'
-    '<linearGradient id="olive" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6C704A"/><stop offset="1" stop-color="#4C4F31"/></linearGradient>'
+    '<linearGradient id="olive" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#535936"/><stop offset="1" stop-color="#424728"/></linearGradient>'
 )
 
 # Earthy language colors that sit well on the palette (still distinguishable).
@@ -212,41 +215,143 @@ def level_fn(values):
 
 
 # ── Cards ────────────────────────────────────────────────────────────────────
-def render_hero():
-    """Use the profile portrait and a route motif inspired by the Nagpur project."""
-    portrait = base64.b64encode((ROOT / "assets" / "hero-anime.jpg").read_bytes()).decode("ascii")
+def render_hero(total, active, best):
+    photo = ROOT / "assets" / "hero-anime.jpg"
+    if not photo.exists():
+        raise FileNotFoundError(f"Missing hero portrait image: {photo}")
+    b64 = base64.b64encode(photo.read_bytes()).decode("ascii")
+    W, H = 1200, 520
+    px, py, ps = 836, 110, 300  # portrait
+
+    chips, cx = "", 64
+    for label in ("Full-stack", "Applied ML", "IoT"):
+        w = tw(label, 17, bold=True) + 40
+        chips += (
+            f'<rect x="{cx}" y="309" width="{w:.0f}" height="42" rx="21" fill="{RAISED}" stroke="{LINE}"/>'
+            + t(cx + w / 2, 336, label, 17, SOFT, 600, "middle")
+        )
+        cx += w + 12
+
+    stats = ""
+    for i, (value, label) in enumerate(((f"{total:,}", "CONTRIBUTIONS"), (str(active), "ACTIVE DAYS"), (f"{best}", "LONGEST STREAK"))):
+        x = 64 + i * 232
+        stats += t(x, 446, value, 40, INK, 800) + t(x, 474, label, 15, MUTED, 600, mono=True, ls=1.5)
+    for x in (280, 512):
+        stats += f'<path d="M{x} 418V478" stroke="{LINE}"/>'
+
+    line2 = "to IV monitors."
+    hl_w = tw(line2, 52, bold=True)
+
     body = (
-        '<defs>'
-        '<clipPath id="banner"><rect width="1200" height="350" rx="30"/></clipPath>'
-        '<clipPath id="avatar"><circle cx="981" cy="175" r="134"/></clipPath>'
-        '<linearGradient id="sky" x1="0" y1="0" x2="1" y2=".5">'
-        '<stop stop-color="#19231f"/><stop offset="1" stop-color="#40492e"/></linearGradient>'
-        '<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">'
-        '<path d="M0 32V0H32" fill="none" stroke="#DADDB4" stroke-opacity=".11"/></pattern>'
-        '</defs>'
-        '<g clip-path="url(#banner)">'
-        '<rect width="1200" height="350" fill="url(#sky)"/>'
-        '<rect x="600" width="600" height="350" fill="url(#grid)"/>'
-        '<g fill="none" stroke="#CBD6A0" stroke-width="2" opacity=".26">'
-        '<path d="M473 370L724 119H812L956 -25M713 370L891 192V52L970 -27"/>'
-        '<path d="M612 -10L824 202H1192M524 365L750 139H834L1040 345"/>'
-        '<path d="M766 -20V63L906 203H1210M990 360L1214 136M1052 -10L1220 158"/>'
-        '<circle cx="981" cy="175" r="183"/><circle cx="981" cy="175" r="207"/>'
-        '</g>'
-        '<path d="M550 360L661 249H743L817 175H1143L1215 103" stroke="#FFD21F" '
-        'stroke-width="5" stroke-linejoin="round" fill="none"/>'
-        '<g fill="#253127" stroke="#FFD21F" stroke-width="4">'
-        '<circle cx="661" cy="249" r="8"/><circle cx="743" cy="249" r="8"/>'
-        '<circle cx="1143" cy="175" r="8"/></g>'
-        '<circle cx="981" cy="175" r="145" fill="#233025" stroke="#F3EAD6" stroke-width="2"/>'
-        f'<image x="847" y="41" width="268" height="268" clip-path="url(#avatar)" '
-        f'xlink:href="data:image/jpeg;base64,{portrait}"/>'
-        '</g>'
-        + t(58, 82, "NAGPUR, INDIA", 23, YELLOW, 700, ls=4)
-        + t(54, 193, "Hiten Borkar", 94, CREAM, 800, ls=-3)
-        + t(60, 259, "Software developer", 36, "#DFE6CB", 500)
+        f'<defs><clipPath id="hero-clip"><rect width="{W}" height="{H}" rx="28"/></clipPath>'
+        f'<clipPath id="portrait-clip"><rect x="{px}" y="{py}" width="{ps}" height="{ps}" rx="26"/></clipPath>'
+        f'<pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="{OLIVE}" fill-opacity=".16"/></pattern>'
+        f'<radialGradient id="g1" cx="1010" cy="150" r="340" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="{YELLOW}" stop-opacity=".55"/><stop offset="1" stop-color="{YELLOW}" stop-opacity="0"/></radialGradient>'
+        f'<radialGradient id="g2" cx="120" cy="560" r="380" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="{OLIVE}" stop-opacity=".22"/><stop offset="1" stop-color="{OLIVE}" stop-opacity="0"/></radialGradient>'
+        f'<radialGradient id="g3" cx="160" cy="20" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".45"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>'
+        f'<filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter></defs>'
+        f'<g clip-path="url(#hero-clip)"><rect width="{W}" height="{H}" fill="url(#panel)"/>'
+        f'<rect width="{W}" height="{H}" fill="url(#dots)"/><rect width="{W}" height="{H}" fill="url(#g3)"/>'
+        f'<rect width="{W}" height="{H}" fill="url(#g1)"/><rect width="{W}" height="{H}" fill="url(#g2)"/></g>'
+        f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="28" fill="none" stroke="{LINE}"/>'
+        f'<rect x="64" y="66" width="28" height="4" rx="2" fill="{OLIVE}"/>'
+        + t(106, 76, "HITEN BORKAR  ·  NAGPUR, INDIA", 21, OLIVE, 700, ls=2.5)
+        + t(64, 168, "From traffic maps", 52, INK, 800)
+        + f'<rect x="58" y="206" width="{hl_w + 12:.0f}" height="26" rx="8" fill="{YELLOW}" fill-opacity=".9" class="sweep" style="animation-delay:.5s"/>'
+        + t(64, 236, line2, 52, OLIVE, 800)
+        + t(64, 292, "Computer Science · Ramdeobaba University ’28", 22, SOFT, 600)
+        + chips
+        + f'<path d="M64 392H760" stroke="{LINE}"/>'
+        + stats
+        + f'<rect x="{px}" y="{py}" width="{ps}" height="{ps}" rx="26" fill="{YELLOW}" opacity=".6" filter="url(#blur)" class="breathe"/>'
+        f'<rect x="{px - 5}" y="{py - 5}" width="{ps + 10}" height="{ps + 10}" rx="31" fill="none" stroke="{OLIVE}" stroke-width="3"/>'
+        f'<image x="{px}" y="{py}" width="{ps}" height="{ps}" preserveAspectRatio="xMidYMid slice" clip-path="url(#portrait-clip)" xlink:href="data:image/jpeg;base64,{b64}"/>'
     )
-    save("hero.svg", 1200, 350, "Hiten Borkar · Software developer · Nagpur, India", body)
+    save("hero.svg", W, H, f"Hiten Borkar · Nagpur, India · Computer Science at Ramdeobaba University, 2028. From traffic maps to IV monitors. {total:,} contributions, {active} active days, longest streak of {best} days.", body)
+
+
+def render_nav():
+    items = [
+        ("nav-portfolio.svg", "Portfolio", lambda x, y: lucide("globe", x, y, 24, YELLOW)),
+        ("nav-linkedin.svg", "LinkedIn", lambda x, y: brand("linkedin", x, y, 24, YELLOW)),
+        ("nav-leetcode.svg", "LeetCode", lambda x, y: brand("leetcode", x, y, 24, YELLOW)),
+        ("nav-email.svg", "Email", lambda x, y: lucide("mail", x, y, 24, YELLOW)),
+    ]
+    for file, label, icon in items:
+        start = 6.5 + (159 - (24 + 12 + tw(label, 18, bold=True))) / 2  # centre icon + label in the pill
+        body = (
+            f'<rect x="6.5" y="6.5" width="159" height="43" rx="21.5" fill="url(#olive)" stroke="#4A4D30"/>'
+            + icon(round(start, 1), 16)
+            + t(round(start + 36, 1), 34.5, label, 18, CREAM, 700)
+        )
+        save(file, 172, 56, label, body)
+
+
+def render_tiles():
+    # The three tiles mirror the palette itself: sand (main), olive (second), yellow (accent).
+    tiles = [
+        ("build.svg", "BUILD", "Software & systems", "01", "code-xml", dict(
+            fill="url(#panel)", stroke=LINE, tile="url(#olive)", glyph=YELLOW, label=OLIVE, title=INK, foot=MUTED, arrow=OLIVE, num=DIM)),
+        ("data.svg", "DATA", "ML & analytics", "02", "brain-circuit", dict(
+            fill="url(#olive)", stroke="#4A4D30", tile=YELLOW, glyph=OLIVE, label=YELLOW, title=CREAM, foot="#F9F1D9", arrow=YELLOW, num="#F7F2CD")),
+        ("explore.svg", "EXPLORE", "Ideas & research", "03", "compass", dict(
+            fill="url(#yellow)", stroke="#D9AA00", tile="url(#olive)", glyph=YELLOW, label=OLIVE, title=INK, foot=SOFT, arrow=INK, num="#6B5000")),
+    ]
+    for file, label, subtitle, num, icon, c in tiles:
+        body = (
+            panel(380, 190, 22, 10, 10, fill=c["fill"], stroke=c["stroke"], sheen=c["fill"] != "url(#olive)")
+            + icon_tile(34, 34, 52, icon, 28, fill=c["tile"], glyph=c["glyph"])
+            + t(366, 76, num, 30, c["num"], 800, "end")
+            + t(34, 120, label, 17, c["label"], 700, mono=True, ls=2.5)
+            + t(34, 154, subtitle, 28, c["title"], 800)
+            + t(34, 185, "View project", 18, c["foot"], 600)
+            + lucide("arrow-up-right", 34 + tw("View project", 18, bold=True) + 6, 168, 20, c["arrow"])
+        )
+        save(file, 400, 210, f"{label} — {subtitle}", body)
+
+
+def render_about():
+    W, H = 1200, 300
+    focus = [
+        ("code-xml", "Full-stack applications", "React · FastAPI · Flask"),
+        ("brain-circuit", "Data & machine learning", "Pandas · XGBoost · Plotly"),
+        ("cpu", "Connected devices", "ESP32 · MQTT · Sensors"),
+    ]
+    body = (
+        panel(W, H, 26, glow=(180, 40, 420, YELLOW, 0.22))
+        + icon_tile(48, 36, 44, "graduation-cap", 24)
+        + t(108, 66, "ABOUT", 16, OLIVE, 700, mono=True, ls=3)
+        + t(48, 124, "Hi, I’m Hiten.", 40, INK, 800)
+        + t(48, 168, "I study CS in Nagpur.", 40, OLIVE, 800)
+        + t(48, 206, "I built a map to compare routes across my city at rush", 18, SOFT, 500)
+        + t(48, 232, "hour. When I’m working with cricket data, I’m usually", 18, SOFT, 500)
+        + t(48, 258, "trying to figure out what turns an IPL match.", 18, SOFT, 500)
+        + f'<path d="M668 40V260" stroke="{LINE}"/>'
+    )
+    for i, (icon, title, sub) in enumerate(focus):
+        y = 38 + i * 82
+        body += (
+            icon_tile(712, y, 56, icon, 30)
+            + t(790, y + 25, title, 24, INK, 800)
+            + t(790, y + 50, sub, 17, MUTED, 600)
+        )
+    save("about.svg", W, H, "I’m Hiten, a CS student in Nagpur. I work on city routing, IPL analytics and connected devices using React, FastAPI, Flask, pandas, XGBoost, Plotly, ESP32 and MQTT.", body)
+
+
+def render_connect():
+    W, H = 1200, 210
+    email = "hitenborkar1406@gmail.com"
+    pw = 24 + 24 + 12 + tw(email, 20, bold=True) + 48
+    body = (
+        panel(W, H, 26, fill="url(#olive)", stroke="#4A4D30", glow=(1050, 30, 420, YELLOW, 0.12), sheen=False)
+        + t(48, 92, "Let’s work together.", 42, CREAM, 800)
+        + t(48, 134, "I’m looking for a software engineering internship.", 20, "#F9F1D9", 500)
+        + t(48, 176, "NAGPUR, INDIA  ·  CLASS OF 2028", 14, YELLOW, 700, mono=True, ls=2.5)
+        + f'<rect x="{W - 48 - pw:.0f}" y="76" width="{pw:.0f}" height="58" rx="29" fill="url(#yellow)"/>'
+        + lucide("mail", round(W - 48 - pw + 26), 93, 24, OLIVE)
+        + t(round(W - 48 - pw + 62), 112, email, 20, INK, 800)
+    )
+    save("connect.svg", W, H, "Open to software engineering internships · Email Hiten Borkar", body)
 
 
 def render_activity(total, days_count, active, current, best, busiest, monthly):
@@ -432,6 +537,46 @@ def render_languages(repos):
     save("languages.svg", W, H, f"Share by code size — {summary}", body)
 
 
+def render_repo_cards(repos):
+    items = [
+        ("repo-traffic.svg", "SMART_TRAFFIC_MANAGEMENT_SYSTEM", "Smart Traffic Management", "Compare routes and congestion across Nagpur.", "React · FastAPI · XGBoost · Leaflet"),
+        ("repo-ipl.svg", "IPL_CRUNCH", "IPL Crunch ’26", "How do early wickets affect an IPL team’s chances?", "Python · Pandas · Plotly · SciPy"),
+        ("repo-blindspot.svg", "PROMPTWARS", "The Blind Spot", "A prototype that prompts you to question assumptions.", "JavaScript · HTML · CSS"),
+        ("repo-rental.svg", "VEHICLE-RENTAL-SYSTEM", "Vehicle Rental System", "Prevent overlapping bookings and handle cancellations.", "Python · Flask · SQLite · pytest"),
+    ]
+    for i, (file, key, title, desc, stack) in enumerate(items, 1):
+        data = repos.get(key, {})
+        stars, forks = int(data.get("stargazers_count", 0)), int(data.get("forks_count", 0))
+        try:
+            updated = datetime.fromisoformat(data.get("updated_at", "").replace("Z", "+00:00")).strftime("%b %Y")
+        except (ValueError, TypeError, AttributeError):
+            updated = "—"
+        ox, oy = 10, 10  # card origin inside the canvas (the margin is the gap between cards)
+        body = (
+            panel(580, 216, 22, ox, oy, glow=(ox + 560, oy + 10, 280, YELLOW, 0.30))
+            + icon_tile(ox + 24, oy + 22, 46, "folder-git-2", 24)
+            + t(ox + 556, oy + 52, f"FEATURED · {i:02d}", 15, DIM, 700, "end", ls=2)
+            + t(ox + 24, oy + 104, title, 28, INK, 800)
+            + t(ox + 24, oy + 130, desc, 16, MUTED, 500)
+        )
+        cx = ox + 24
+        for tech in stack.split(" · "):
+            w = tw(tech, 14, bold=True) + 26
+            body += (
+                f'<rect x="{cx:.0f}" y="{oy + 146}" width="{w:.0f}" height="28" rx="14" fill="{RAISED}" stroke="{LINE}"/>'
+                + t(round(cx + w / 2), oy + 165, tech, 14, SOFT, 700, "middle")
+            )
+            cx += w + 8
+        fy = oy + 200
+        sx = ox + 24
+        body += lucide("star", sx, fy - 14, 16, OLIVE) + t(sx + 22, fy, stars, 16, INK, 700)
+        fx = sx + 22 + tw(str(stars), 16, True) + 22
+        body += lucide("git-fork", fx, fy - 14, 16, OLIVE) + t(fx + 22, fy, forks, 16, INK, 700)
+        ux = fx + 22 + tw(str(forks), 16, True) + 22
+        body += lucide("clock", ux, fy - 14, 16, MUTED) + t(ux + 22, fy, f"Updated {updated}", 16, MUTED, 500)
+        save(file, 600, 236, f"{title} — {desc} {stack}", body)
+
+
 SKILL_GROUPS = [
     ("LANGUAGES", "code-xml", [
         ("C", "brand", "c"), ("C++", "brand", "cplusplus"), ("Python", "brand", "python"),
@@ -527,7 +672,12 @@ def main():
     total = sum(counts.values())  # always equals the sum of the days shown
     repos = read_json(REPOS, {})
 
-    render_hero()
+    render_hero(total, active, best)
+    render_nav()
+    render_about()
+    render_tiles()
+    render_repo_cards(repos)
+    render_connect()
     render_activity(total, len(days), active, current, best, busiest, monthly)
     render_heatmap(days, total)
     render_languages(repos)

@@ -1,93 +1,75 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/hero.svg?v=444dbe6744aa" width="100%" alt="Hiten Borkar · Software developer · Nagpur, India"/>
+<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/hero.svg?v=59d1996aa5ff" width="100%" alt="Hiten Borkar · Nagpur, India · Computer Science at Ramdeobaba University, 2028. From traffic maps to IV monitors. 585 contributions, 92 active days, longest streak of 70 days."/>
 
-<p>
-  <a href="https://hitenborkar1406-ops.github.io/Portfolio/"><strong>Portfolio</strong></a> ·
-  <a href="https://www.linkedin.com/in/hiten-borkar-153a29326">LinkedIn</a> ·
-  <a href="https://leetcode.com/u/Hiten-1406/">LeetCode</a> ·
-  <a href="mailto:hitenborkar1406@gmail.com">Email</a>
-</p>
+<a href="https://hitenborkar1406-ops.github.io/Portfolio/"><img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/nav-portfolio.svg?v=f0e7edc90227" width="24%" alt="Portfolio"/></a>
+<a href="https://www.linkedin.com/in/hiten-borkar-153a29326"><img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/nav-linkedin.svg?v=fe240d0a652a" width="24%" alt="LinkedIn"/></a>
+<a href="https://leetcode.com/u/Hiten-1406/"><img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/nav-leetcode.svg?v=8ecd27ced69a" width="24%" alt="LeetCode"/></a>
+<a href="mailto:hitenborkar1406@gmail.com"><img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/nav-email.svg?v=46d982a8a2c3" width="24%" alt="Email"/></a>
+
 </div>
 
-I’m a **computer science student at Ramdeobaba University** in Nagpur, graduating in 2028. I work on routing, connected devices and data analysis.
+<h2 align="center">About Me</h2>
 
-## Awards for our smart IV drip monitor
+<div align="center">
+  <img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/about.svg?v=2074c86bd00e" width="100%" alt="I’m Hiten, a CS student in Nagpur. I work on city routing, IPL analytics and connected devices using React, FastAPI, Flask, pandas, XGBoost, Plotly, ESP32 and MQTT."/>
+</div>
 
-Our prototype tracks IV fluid levels and detects backflow. I used an ESP32 to send readings over MQTT and set up alerts at the nurses’ station when readings crossed a threshold.
+<h2 align="center">Engineering &amp; Exploration</h2>
 
-- **2nd place · Hacksagon 2026** — Team Bandwidth Biotics demonstrated the prototype at ABV-IIITM’s national hackathon, which drew over 2,100 participants.
-- **2nd runner-up · RCOEM TBI Ideathon** — I presented our automatic valve shutoff design to the judges. Team CYBERSTER received a ₹5,000 prize.
+<div align="center">
+  <a href="https://github.com/hitenborkar1406-ops/SMART_TRAFFIC_MANAGEMENT_SYSTEM"><img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/build.svg?v=9be53997b9c9" width="32%" alt="BUILD — Software &amp; systems"/></a>
+  <a href="https://github.com/hitenborkar1406-ops/IPL_CRUNCH"><img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/data.svg?v=c8bb35c4b7e1" width="32%" alt="DATA — ML &amp; analytics"/></a>
+  <a href="https://github.com/hitenborkar1406-ops/PROMPTWARS"><img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/explore.svg?v=7d494cf48155" width="32%" alt="EXPLORE — Ideas &amp; research"/></a>
+</div>
+
+<h2 align="center">Achievements</h2>
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/hitenborkar1406-ops/Portfolio/main/assets/images/HACKSAGON_SOLO_IMAGE.jpeg"><img width="24%" src="https://raw.githubusercontent.com/hitenborkar1406-ops/Portfolio/main/assets/images/HACKSAGON_SOLO_IMAGE.jpeg" alt="Hiten demonstrating the IV monitor at Hacksagon"></a>
-  <a href="https://raw.githubusercontent.com/hitenborkar1406-ops/Portfolio/main/assets/images/HACKSAGON_TEAM_MAIN_IMAGE.jpeg"><img width="24%" src="https://raw.githubusercontent.com/hitenborkar1406-ops/Portfolio/main/assets/images/HACKSAGON_TEAM_MAIN_IMAGE.jpeg" alt="Team Bandwidth Biotics with the prototype and award"></a>
-  <a href="https://raw.githubusercontent.com/hitenborkar1406-ops/Portfolio/main/assets/images/IDEATHON_IMAGE.jpeg"><img width="46.5%" src="https://raw.githubusercontent.com/hitenborkar1406-ops/Portfolio/main/assets/images/IDEATHON_IMAGE.jpeg" alt="Team CYBERSTER receiving the Ideathon prize on stage"></a>
+  <strong>Smart IV Drip Monitoring System</strong><br/>
+  I used an ESP32 and MQTT to send fluid-level readings to the nurses’ station and trigger alerts.
 </p>
 
-## Selected projects
+<p align="center">
+  <strong>2nd place</strong> · Hacksagon 2026 · ABV-IIITM<br/>
+  <strong>2nd runner-up</strong> · RCOEM TBI Ideathon · ₹5,000 team prize
+</p>
 
-### [Nagpur traffic routing](https://github.com/hitenborkar1406-ops/SMART_TRAFFIC_MANAGEMENT_SYSTEM)
+<h2 align="center">GitHub Activity</h2>
 
-How does the best route across Nagpur change at rush hour? I built a map to compare routes and a FastAPI service that uses XGBoost to classify current congestion. To prevent data leakage, the service rejects models that use the recommended route or time saved as inputs.
+<div align="center">
+  <img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/activity.svg?v=f2cd9b90f19b" width="100%" alt="585 contributions on 92 of 365 days. Longest streak of 70 days."/>
+  <br/><br/>
+  <img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/heatmap.svg?v=f55d8467274a" width="100%" alt="585 contributions from 13 Dec 2025 to 12 Dec 2026. Peak of 86 on 10 NOV 2026."/>
+</div>
 
-[Route calculation](https://github.com/hitenborkar1406-ops/SMART_TRAFFIC_MANAGEMENT_SYSTEM/blob/main/frontend/js/services/routeCalculation.js) · [Prediction service](https://github.com/hitenborkar1406-ops/SMART_TRAFFIC_MANAGEMENT_SYSTEM/blob/main/backend/ml_service/app/service.py)
+<h2 align="center">Featured Engineering Projects</h2>
 
-### [IPL Crunch ’26](https://github.com/hitenborkar1406-ops/IPL_CRUNCH)
+<div align="center">
+  <a href="https://github.com/hitenborkar1406-ops/SMART_TRAFFIC_MANAGEMENT_SYSTEM"><img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/repo-traffic.svg?v=ebfc613253ab" width="49%" alt="Smart Traffic Management — Compare routes and congestion across Nagpur. React · FastAPI · XGBoost · Leaflet"/></a>
+  <a href="https://github.com/hitenborkar1406-ops/IPL_CRUNCH"><img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/repo-ipl.svg?v=cadaf944f80d" width="49%" alt="IPL Crunch ’26 — How do early wickets affect an IPL team’s chances? Python · Pandas · Plotly · SciPy"/></a>
+  <a href="https://github.com/hitenborkar1406-ops/PROMPTWARS"><img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/repo-blindspot.svg?v=6659ccfa0e94" width="49%" alt="The Blind Spot — A prototype that prompts you to question assumptions. JavaScript · HTML · CSS"/></a>
+  <a href="https://github.com/hitenborkar1406-ops/VEHICLE-RENTAL-SYSTEM"><img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/repo-rental.svg?v=9bc62b1329c6" width="49%" alt="Vehicle Rental System — Prevent overlapping bookings and handle cancellations. Python · Flask · SQLite · pytest"/></a>
+</div>
 
-How costly are early wickets? I used pandas to turn Cricsheet’s ball-by-ball data into match summaries and compare win rates for teams that lost zero or one wicket in the powerplay with those that lost two or more.
+<h2 align="center">Code Distribution</h2>
 
-[Findings](https://github.com/hitenborkar1406-ops/IPL_CRUNCH/blob/main/insights_summary.md) · [Analysis notebook](https://github.com/hitenborkar1406-ops/IPL_CRUNCH/blob/main/notebooks/ipl_analysis.ipynb) · [Feature engineering](https://github.com/hitenborkar1406-ops/IPL_CRUNCH/blob/main/src/feature_engineering.py)
+<div align="center">
+  <img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/languages.svg?v=ff666da14bac" width="100%" alt="Share by code size — JavaScript 36.4%, Python 32.1%, CSS 15.4%, HTML 12.1%, Jupyter Notebook 3.5%, Shell 0.1%, Dockerfile 0.1%, Other 0.2%"/>
+</div>
 
-### [Vehicle rental system](https://github.com/hitenborkar1406-ops/VEHICLE-RENTAL-SYSTEM)
+<h2 align="center">Technical Skills</h2>
 
-I built a Flask and SQLite booking system that rejects overlapping reservations and releases dates after cancellation. The pytest suite covers cases like same-day rentals and vehicles under maintenance.
+<div align="center">
+  <img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/skills.svg?v=7bc09b2486c2" width="100%" alt="Technical skills including C, C++, Python, Java, JavaScript, SQL, HTML5, CSS3, Pandas, NumPy, Matplotlib, DSA, OOP, DBMS, Operating Systems, Computer Networks, UML, OOD, GoF Design Patterns, Git, GitHub, Linux, VS Code, Google Cloud, Compute Engine, Cloud Storage, VPC, Cloud Shell"/>
+</div>
 
-[Booking rules](https://github.com/hitenborkar1406-ops/VEHICLE-RENTAL-SYSTEM/blob/main/repositories/bookings.py) · [Booking tests](https://github.com/hitenborkar1406-ops/VEHICLE-RENTAL-SYSTEM/blob/main/tests/test_bookings.py)
+<h2 align="center">Let’s Connect</h2>
 
-### [The Blind Spot](https://github.com/hitenborkar1406-ops/PROMPTWARS)
+<div align="center">
+  <a href="mailto:hitenborkar1406@gmail.com"><img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/connect.svg?v=c0d1e04bdc6b" width="100%" alt="Open to software engineering internships · Email Hiten Borkar"/></a>
+</div>
 
-A browser prototype for questioning a decision before you commit to it. I used vanilla JavaScript and simulated responses to show how prompts can expose assumptions and overlooked alternatives.
+<br/>
 
-[Explore the interaction logic](https://github.com/hitenborkar1406-ops/PROMPTWARS/blob/main/app.js)
-
-## What I use
-
-- **Backend and data** · Python, FastAPI, Flask, SQLite, pandas, XGBoost and pytest
-- **Web and maps** · JavaScript, React and Leaflet
-- **Hardware and messaging** · ESP32 and MQTT
-
-<details>
-<summary>More languages, tools and computer science topics</summary>
-
-<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/skills.svg?v=3c699b95a85f" width="100%" alt="Technical skills including C, C++, Python, Java, JavaScript, SQL, HTML5, CSS3, Pandas, NumPy, Matplotlib, DSA, OOP, DBMS, Operating Systems, Computer Networks, UML, OOD, GoF Design Patterns, Git, GitHub, Linux, VS Code, Google Cloud, Compute Engine, Cloud Storage, VPC, Cloud Shell">
-
-</details>
-
-## C++ practice
-
-I’m practicing [data structures and algorithms](https://github.com/hitenborkar1406-ops/DSA). Two takes on binary search show how the same idea changes with the input.
-
-- [Rotated array](https://github.com/hitenborkar1406-ops/DSA/blob/main/33-search-in-rotated-sorted-array/search-in-rotated-sorted-array.cpp) — Find the sorted half before deciding which side to discard.
-- [Sorted matrix](https://github.com/hitenborkar1406-ops/DSA/blob/main/74-search-a-2d-matrix/search-a-2d-matrix.cpp) — Use division and remainder to map a single search index to a row and column.
-
-## GitHub activity
-
-<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/activity.svg?v=3a7ea4bf1285" width="100%" alt="585 contributions on 92 of 365 days. Longest streak of 70 days.">
-
-<details>
-<summary>Contribution calendar and language breakdown</summary>
-
-<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/heatmap.svg?v=abafbbcbca39" width="100%" alt="585 contributions from 13 Dec 2025 to 12 Dec 2026. Peak of 86 on 10 NOV 2026.">
-
-Language percentages reflect bytes of code in the four selected project repositories.
-
-<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/languages.svg?v=082178cc5314" width="100%" alt="Share by code size — JavaScript 36.4%, Python 32.1%, CSS 15.4%, HTML 12.1%, Jupyter Notebook 3.5%, Shell 0.1%, Dockerfile 0.1%, Other 0.2%">
-
-</details>
-
-## Get in touch
-
-I’m looking for a **software engineering internship**. If your team works on backend systems, maps or connected devices, I’d love to hear from you.
-
-[Email me](mailto:hitenborkar1406@gmail.com) · [Connect on LinkedIn](https://www.linkedin.com/in/hiten-borkar-153a29326)
+<div align="center"><sub>Activity and language stats refresh daily with GitHub Actions.</sub></div>
