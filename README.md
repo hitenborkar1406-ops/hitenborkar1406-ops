@@ -10,11 +10,11 @@
 </p>
 </div>
 
-I’m a **computer science student at Ramdeobaba University** in Nagpur, graduating in 2028. I build software that helps people make decisions, from choosing a less congested route across my city to spotting when an IV drip needs attention.
+I’m a **computer science student at Ramdeobaba University** in Nagpur, graduating in 2028. I work on routing, connected devices and data analysis.
 
-## Smart IV drip monitor
+## Awards for our smart IV drip monitor
 
-Our team built a prototype to track IV fluid levels and alert nurses when a drip needs attention. I used an ESP32 and MQTT to send sensor readings to the nurses’ station and trigger alerts when readings crossed a threshold.
+Our prototype tracks IV fluid levels and detects backflow. I used an ESP32 to send readings over MQTT and set up alerts at the nurses’ station when readings crossed a threshold.
 
 - **2nd place · Hacksagon 2026** — Team Bandwidth Biotics demonstrated the prototype at ABV-IIITM’s national hackathon, which drew over 2,100 participants.
 - **2nd runner-up · RCOEM TBI Ideathon** — I presented our automatic valve shutoff design to the judges. Team CYBERSTER received a ₹5,000 prize.
@@ -29,15 +29,15 @@ Our team built a prototype to track IV fluid levels and alert nurses when a drip
 
 ### [Nagpur traffic routing](https://github.com/hitenborkar1406-ops/SMART_TRAFFIC_MANAGEMENT_SYSTEM)
 
-How does the best route across Nagpur change at rush hour? I built a map that compares routes street by street and a FastAPI service that uses XGBoost to predict congestion. The service checks that routing results stay out of the model’s inputs.
+How does the best route across Nagpur change at rush hour? I built a map to compare routes and a FastAPI service that uses XGBoost to classify current congestion. To prevent data leakage, the service rejects models that use the recommended route or time saved as inputs.
 
 [Route calculation](https://github.com/hitenborkar1406-ops/SMART_TRAFFIC_MANAGEMENT_SYSTEM/blob/main/frontend/js/services/routeCalculation.js) · [Prediction service](https://github.com/hitenborkar1406-ops/SMART_TRAFFIC_MANAGEMENT_SYSTEM/blob/main/backend/ml_service/app/service.py)
 
 ### [IPL Crunch ’26](https://github.com/hitenborkar1406-ops/IPL_CRUNCH)
 
-Does winning the toss help a team win the match? I turned ball-by-ball Cricsheet data into match summaries with pandas, then compared outcomes across the powerplay, middle overs and death overs.
+How costly are early wickets? I used pandas to turn Cricsheet’s ball-by-ball data into match summaries and compare win rates for teams that lost zero or one wicket in the powerplay with those that lost two or more.
 
-[Analysis notebook](https://github.com/hitenborkar1406-ops/IPL_CRUNCH/blob/main/notebooks/ipl_analysis.ipynb) · [Feature engineering](https://github.com/hitenborkar1406-ops/IPL_CRUNCH/blob/main/src/feature_engineering.py)
+[Findings](https://github.com/hitenborkar1406-ops/IPL_CRUNCH/blob/main/insights_summary.md) · [Analysis notebook](https://github.com/hitenborkar1406-ops/IPL_CRUNCH/blob/main/notebooks/ipl_analysis.ipynb) · [Feature engineering](https://github.com/hitenborkar1406-ops/IPL_CRUNCH/blob/main/src/feature_engineering.py)
 
 ### [Vehicle rental system](https://github.com/hitenborkar1406-ops/VEHICLE-RENTAL-SYSTEM)
 
