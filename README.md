@@ -10,11 +10,7 @@
 </p>
 </div>
 
-<h2 align="center">About Me</h2>
-
-<div align="center">
-  <img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/about.svg?v=20261212" width="100%" alt="About: Computer Science Engineer building data-informed software. Full-stack applications, data and machine learning, tested and reliable code."/>
-</div>
+I’m a **computer science student at Ramdeobaba University** in Nagpur, graduating in 2028. I build software that helps people make decisions, from choosing a less congested route across my city to spotting when an IV drip needs attention.
 
 <h2 align="center">Engineering &amp; Exploration</h2>
 
@@ -53,12 +49,8 @@
   <img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/skills.svg?v=20261212" width="100%" alt="Skills: languages, web development, ML and data, CS fundamentals, design and tools, Google Cloud"/>
 </div>
 
-<h2 align="center">Let’s Connect</h2>
+## Get in touch
 
-<div align="center">
-  <a href="mailto:hitenborkar1406@gmail.com"><img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/connect.svg?v=20261212" width="100%" alt="Let’s turn ideas into impact. Email hitenborkar1406@gmail.com"/></a>
-</div>
+I’m looking for a **software engineering internship**. If your team works on backend systems, maps or connected devices, I’d love to hear from you.
 
-<br/>
-
-<div align="center"><sub>Driven by curiosity. Focused on practical impact. Refreshed daily by GitHub Actions.</sub></div>
+[Email me](mailto:hitenborkar1406@gmail.com) · [Connect on LinkedIn](https://www.linkedin.com/in/hiten-borkar-153a29326)
