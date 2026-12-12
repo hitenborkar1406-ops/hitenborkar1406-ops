@@ -25,15 +25,9 @@
 
 <h2 align="center">Achievements</h2>
 
-<p align="center">
-  <strong>Smart IV Drip Monitoring System</strong><br/>
-  I used an ESP32 and MQTT to send fluid-level readings to the nurses’ station and trigger alerts.
-</p>
-
-<p align="center">
-  <strong>2nd place</strong> · Hacksagon 2026 · ABV-IIITM<br/>
-  <strong>2nd runner-up</strong> · RCOEM TBI Ideathon · ₹5,000 team prize
-</p>
+<div align="center">
+  <img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/achievements.svg?v=883c0df53565" width="100%" alt="Achievements: Smart IV Drip Monitoring System, built with an ESP32 and MQTT to send fluid-level readings to the nurses’ station and trigger alerts. 2nd place at Hacksagon 2026 (ABV-IIITM). 2nd runner-up at the RCOEM TBI Ideathon, with a ₹5,000 team prize."/>
+</div>
 
 <h2 align="center">GitHub Activity</h2>
 
