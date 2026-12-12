@@ -5,7 +5,9 @@ Inputs : data/contributions.json, data/repos.json, assets/hero-anime.jpg, assets
 Outputs: cards/*.svg and the corresponding alt text and image URLs in README.md
 
 Each SVG includes its own colours, icons and fonts or system font fallbacks.
-The profile text and project links stay in Markdown so they reflow on mobile.
+Cards are decorative summaries: links, achievements and a full plain-text
+profile live in README.md as Markdown, so they stay readable, searchable and
+reflow on mobile even if an image fails to load.
 """
 import base64
 import hashlib
