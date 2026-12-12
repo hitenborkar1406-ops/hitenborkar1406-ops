@@ -32,7 +32,7 @@ jobs:
         run: |
           mkdir -p data
           python - <<'PY'
-          import json, os, urllib.request
+          import json, os, time, urllib.request
 
           username = os.environ["GH_USERNAME"]
           contribution_url = f"https://github-contributions-api.jogruber.de/v4/{username}?y=last"
@@ -40,8 +40,21 @@ jobs:
               contribution_url,
               headers={"User-Agent": "profile-readme-renderer", "Accept": "application/json"}
           )
-          with urllib.request.urlopen(request, timeout=45) as response:
-              payload = json.load(response)
+
+          def fetch_with_retry(req, attempts=4):
+              # The contributions API is a free third-party service; retry transient failures.
+              for attempt in range(1, attempts + 1):
+                  try:
+                      with urllib.request.urlopen(req, timeout=45) as response:
+                          return json.load(response)
+                  except Exception as error:
+                      if attempt == attempts:
+                          raise
+                      wait = 5 * attempt
+                      print(f"Attempt {attempt} failed ({error}); retrying in {wait}s.")
+                      time.sleep(wait)
+
+          payload = fetch_with_retry(request)
 
           raw_days = payload.get("contributions", [])
           days = [
