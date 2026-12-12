@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render the profile README cards (SVG) from GitHub contribution + repo data.
 
-Inputs : data/contributions.json, data/repos.json, assets/hero-anime.webp, assets/icons/*
+Inputs : data/contributions.json, data/repos.json, assets/hero-anime.jpg, assets/icons/*
 Outputs: cards/*.svg, and the `?v=` cache-busters on card URLs inside README.md
 
 Design notes
@@ -226,7 +226,7 @@ def level_fn(values):
 # ── Cards ────────────────────────────────────────────────────────────────────
 def render_hero():
     """Use the profile portrait and a route motif inspired by the Nagpur project."""
-    portrait = base64.b64encode((ROOT / "assets" / "hero-anime.webp").read_bytes()).decode("ascii")
+    portrait = base64.b64encode((ROOT / "assets" / "hero-anime.jpg").read_bytes()).decode("ascii")
     body = (
         '<defs>'
         '<clipPath id="banner"><rect width="1200" height="350" rx="30"/></clipPath>'
@@ -252,7 +252,7 @@ def render_hero():
         '<circle cx="1143" cy="175" r="8"/></g>'
         '<circle cx="981" cy="175" r="145" fill="#233025" stroke="#F3EAD6" stroke-width="2"/>'
         f'<image x="847" y="41" width="268" height="268" clip-path="url(#avatar)" '
-        f'xlink:href="data:image/webp;base64,{portrait}"/>'
+        f'xlink:href="data:image/jpeg;base64,{portrait}"/>'
         '</g>'
         + t(58, 82, "NAGPUR, INDIA", 23, YELLOW, 700, ls=4)
         + t(54, 193, "Hiten Borkar", 94, CREAM, 800, ls=-3)
