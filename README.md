@@ -34,7 +34,7 @@
 <div align="center">
   <img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/activity.svg?v=c9113bde0f2c" width="100%" alt="625 contributions on 96 of 365 days. Longest streak of 74 days."/>
   <br/><br/>
-  <img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/heatmap.svg?v=d9ac15bc3cb1" width="100%" alt="625 contributions from 17 Dec 2025 to 16 Dec 2026. Peak of 86 on 10 NOV 2026."/>
+  <img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/heatmap.svg?v=f9e507b1129a" width="100%" alt="625 contributions from 18 Dec 2025 to 17 Dec 2026. Peak of 86 on 10 NOV 2026."/>
 </div>
 
 <h2 align="center">Featured Engineering Projects</h2>
