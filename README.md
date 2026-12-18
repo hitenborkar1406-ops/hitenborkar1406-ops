@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/hero.svg?v=fb1cb0f1f139" width="100%" alt="Hiten Borkar · Nagpur, India · Computer Science at Ramdeobaba University, 2028. From traffic maps to IV monitors. 625 contributions, 96 active days, longest streak of 74 days."/>
+<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/hero.svg?v=36f24fc8fed3" width="100%" alt="Hiten Borkar · Nagpur, India · Computer Science at Ramdeobaba University, 2028. From traffic maps to IV monitors. 627 contributions, 97 active days, longest streak of 75 days."/>
 
 <a href="https://hitenborkar1406-ops.github.io/Portfolio/"><img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/nav-portfolio.svg?v=f0e7edc90227" width="24%" alt="Portfolio"/></a>
 <a href="https://www.linkedin.com/in/hiten-borkar-153a29326"><img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/nav-linkedin.svg?v=fe240d0a652a" width="24%" alt="LinkedIn"/></a>
@@ -32,9 +32,9 @@
 <h2 align="center">GitHub Activity</h2>
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/activity.svg?v=c9113bde0f2c" width="100%" alt="625 contributions on 96 of 365 days. Longest streak of 74 days."/>
+  <img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/activity.svg?v=b205e9aea1ec" width="100%" alt="627 contributions on 97 of 365 days. Longest streak of 75 days."/>
   <br/><br/>
-  <img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/heatmap.svg?v=f9e507b1129a" width="100%" alt="625 contributions from 18 Dec 2025 to 17 Dec 2026. Peak of 86 on 10 NOV 2026."/>
+  <img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/heatmap.svg?v=bdeafe475be9" width="100%" alt="627 contributions from 19 Dec 2025 to 18 Dec 2026. Peak of 86 on 10 NOV 2026."/>
 </div>
 
 <h2 align="center">Featured Engineering Projects</h2>
