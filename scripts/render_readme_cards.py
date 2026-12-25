@@ -228,24 +228,24 @@ def render_hero(total, active, best):
     if not photo.exists():
         raise FileNotFoundError(f"Missing hero portrait image: {photo}")
     b64 = base64.b64encode(photo.read_bytes()).decode("ascii")
-    W, H = 1200, 520
-    px, py, ps = 836, 110, 300  # portrait
+    W, H = 1200, 440
+    px, py, ps = 836, 70, 300  # portrait
 
     chips, cx = "", 64
     for label in ("Full-stack", "Applied ML", "IoT"):
         w = tw(label, 17, bold=True) + 40
         chips += (
-            f'<rect x="{cx}" y="309" width="{w:.0f}" height="42" rx="21" fill="{RAISED}" stroke="{LINE}"/>'
-            + t(cx + w / 2, 336, label, 17, SOFT, 600, "middle")
+            f'<rect x="{cx}" y="262" width="{w:.0f}" height="42" rx="21" fill="{RAISED}" stroke="{LINE}"/>'
+            + t(cx + w / 2, 289, label, 17, SOFT, 600, "middle")
         )
         cx += w + 12
 
     stats = ""
     for i, (value, label) in enumerate(((f"{total:,}", "CONTRIBUTIONS"), (str(active), "ACTIVE DAYS"), (f"{best}", "LONGEST STREAK"))):
         x = 64 + i * 232
-        stats += t(x, 446, value, 40, INK, 800) + t(x, 474, label, 15, MUTED, 600, mono=True, ls=1.5)
+        stats += t(x, 372, value, 40, INK, 800) + t(x, 400, label, 15, MUTED, 600, mono=True, ls=1.5)
     for x in (280, 512):
-        stats += f'<path d="M{x} 418V478" stroke="{LINE}"/>'
+        stats += f'<path d="M{x} 344V404" stroke="{LINE}"/>'
 
     line2 = "to IV monitors."
     LINE1_W, LINE2_W, SUB_W = 453, 379, 509  # Inter widths at these sizes; see t(fit=...)
@@ -263,14 +263,14 @@ def render_hero(total, active, best):
         f'<rect width="{W}" height="{H}" fill="url(#dots)"/><rect width="{W}" height="{H}" fill="url(#g3)"/>'
         f'<rect width="{W}" height="{H}" fill="url(#g1)"/><rect width="{W}" height="{H}" fill="url(#g2)"/></g>'
         f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="28" fill="none" stroke="{LINE}"/>'
-        f'<rect x="64" y="66" width="28" height="4" rx="2" fill="{OLIVE}"/>'
-        + t(106, 76, "HITEN BORKAR  ·  NAGPUR, INDIA", 21, OLIVE, 700, ls=2.5)
-        + t(64, 168, "From traffic maps", 52, INK, 800, fit=LINE1_W)
-        + f'<rect x="58" y="206" width="{hl_w + 12:.0f}" height="26" rx="8" fill="{YELLOW}" fill-opacity=".9" class="sweep" style="animation-delay:.5s"/>'
-        + t(64, 236, line2, 52, OLIVE, 800, fit=LINE2_W)
-        + t(64, 292, "Computer Science · Ramdeobaba University ’28", 22, SOFT, 600, fit=SUB_W)
+        f'<rect x="64" y="50" width="28" height="4" rx="2" fill="{OLIVE}"/>'
+        + t(106, 60, "HITEN BORKAR  ·  NAGPUR, INDIA", 21, OLIVE, 700, ls=2.5)
+        + t(64, 132, "From traffic maps", 52, INK, 800, fit=LINE1_W)
+        + f'<rect x="58" y="170" width="{hl_w + 12:.0f}" height="26" rx="8" fill="{YELLOW}" fill-opacity=".9" class="sweep" style="animation-delay:.5s"/>'
+        + t(64, 200, line2, 52, OLIVE, 800, fit=LINE2_W)
+        + t(64, 248, "Computer Science · Ramdeobaba University ’28", 22, SOFT, 600, fit=SUB_W)
         + chips
-        + f'<path d="M64 392H760" stroke="{LINE}"/>'
+        + f'<path d="M64 328H760" stroke="{LINE}"/>'
         + stats
         + f'<rect x="{px}" y="{py}" width="{ps}" height="{ps}" rx="26" fill="{YELLOW}" opacity=".6" filter="url(#blur)" class="breathe"/>'
         f'<rect x="{px - 5}" y="{py - 5}" width="{ps + 10}" height="{ps + 10}" rx="31" fill="none" stroke="{OLIVE}" stroke-width="3"/>'
