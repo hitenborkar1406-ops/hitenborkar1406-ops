@@ -27,7 +27,8 @@ The script reads whatever is already in `data/`, so it works offline. Preview a 
 | Skills | `SKILL_GROUPS` |
 | About text | `render_about()` |
 | Hero headline and chips | `render_hero()` |
-| Achievements, links, plain-text profile | `README.md` directly (they are Markdown, not cards) |
+| Achievements tiles | `render_achievements()` |
+| Page order, headings, links, plain-text profile | `README.md` directly (they are Markdown, not cards) |
 
 ## Adding an icon
 
