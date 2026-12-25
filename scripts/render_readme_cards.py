@@ -32,7 +32,15 @@ OLIVE, YELLOW = "#3E4428", "#FFD21F"
 INK, SOFT, MUTED, DIM = "#242419", "#363523", "#403C27", "#46422D"
 CREAM = "#FFFAE9"  # text on olive
 LINE, RAISED = "#BDA980", "#E8DBC2"
-HEAT = ["#CAB68B", "#BCC283", "#92A054", "#65743A", "#3E4428"]  # level 0..4: empty, then light to dark olive (darker = more)
+# Heatmap shades, level 0..5. Fixed buckets (not quartiles) so 7 and 86 contributions never look alike.
+# Darker = more: pale yellow -> yellow -> olive -> dark olive. Level 0 is a quiet sand tone.
+HEAT = ["#D2C097", "#F1E3A0", "#E2C93F", "#A9A83A", "#6B7636", "#3E4428"]
+HEAT_RANGES = ["0", "1", "2–4", "5–9", "10–24", "25+"]
+HEAT_LABEL_MIN = 10  # days at or above this show their count inside the cell
+
+
+def heat_level(count):
+    return 0 if count <= 0 else 1 if count == 1 else 2 if count <= 4 else 3 if count <= 9 else 4 if count <= 24 else 5
 
 SANS = '-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif'
 STYLE = (
@@ -379,7 +387,7 @@ def render_heatmap(days, total):
     win_start = date.fromisoformat(days[0]["date"])
     first = win_start - timedelta(days=(win_start.weekday() + 1) % 7)  # back up to a Sunday
     counts = {d["date"]: int(d.get("contributionCount", 0)) for d in days}
-    level = level_fn(list(counts.values()))
+    level = heat_level
     peak_day = max(counts, key=counts.get) if total else None
     x0, y0, pitch, cell = 96, 166, 20, 17  # 53 columns end exactly at x=1153
     columns = ((last - first).days + 7) // 7
@@ -422,6 +430,8 @@ def render_heatmap(days, total):
             x, y = x0 + col * pitch, y0 + row * pitch
             label = f"{day.strftime('%A, %B %-d, %Y')}: {count} contribution{'' if count == 1 else 's'}"
             body += f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="4" fill="{HEAT[level(count)]}" class="pop" style="animation-delay:{0.1 + col * 0.012 + row * 0.008:.3f}s"><title>{escape(label)}</title></rect>'
+            if count >= HEAT_LABEL_MIN:
+                body += t(x + cell / 2, y + cell / 2 + 3.5, str(count), 9.5, CREAM, 800, "middle")
 
     fy = 348
     if peak_day:
@@ -430,19 +440,13 @@ def render_heatmap(days, total):
             f'<rect x="48" y="{fy - 14}" width="17" height="17" rx="4" fill="{HEAT[level(counts[peak_day])]}"/>'
             + t(76, fy, f"PEAK DAY · {pd} · {counts[peak_day]} CONTRIBUTIONS", 15, SOFT, 700, ls=1.5)
         )
-    nz = sorted(v for v in counts.values() if v > 0)
-    q = [nz[min(len(nz) - 1, int(len(nz) * f))] for f in (0.25, 0.5, 0.75)] if nz else [1, 2, 3]
-    ranges = ["0", f"1–{q[0]}" if q[0] > 1 else "1", f"{q[0] + 1}–{q[1]}" if q[1] > q[0] + 1 else f"{q[1]}",
-              f"{q[1] + 1}–{q[2]}" if q[2] > q[1] + 1 else f"{q[2]}", f"{q[2] + 1}+"]
-    ranges[1:4] = [r if r else "" for r in ranges[1:4]]
     x = 1152
-    for color, rng in reversed(list(zip(HEAT, ranges))):
-        w = tw(rng, 14, True)
+    for color, rng in reversed(list(zip(HEAT, HEAT_RANGES))):
         body += t(x, fy, rng, 14, MUTED, 600, "end")
-        x -= w + 6
+        x -= tw(rng, 14, True) + 6
         body += f'<rect x="{x - cell:.1f}" y="{fy - 14}" width="{cell}" height="{cell}" rx="4" fill="{color}"/>'
-        x -= cell + 20
-    body += t(x + 6, fy, "Contributions per day", 14, MUTED, 600, "end")
+        x -= cell + 18
+    body += t(x + 4, fy, "Contributions per day", 14, MUTED, 600, "end")
     summary = f"{total:,} contributions from {win_start:%d %b %Y} to {last:%d %b %Y}."
     if peak_day:
         summary += f" Peak of {counts[peak_day]} on {pd}."

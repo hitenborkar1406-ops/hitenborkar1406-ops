@@ -44,7 +44,7 @@
 <br/>
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/heatmap.svg?v=c9fec644031c" width="100%" alt="663 contributions from 26 Dec 2025 to 25 Dec 2026. Peak of 86 on 10 NOV 2026."/>
+  <img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/heatmap.svg?v=f3a33fc6cb74" width="100%" alt="663 contributions from 26 Dec 2025 to 25 Dec 2026. Peak of 86 on 10 NOV 2026."/>
   <br/><br/>
   <img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/languages.svg?v=ff666da14bac" width="100%" alt="Share by code size — JavaScript 36.4%, Python 32.1%, CSS 15.4%, HTML 12.1%, Jupyter Notebook 3.5%, Shell 0.1%, Dockerfile 0.1%, Other 0.2%"/>
 </div>
