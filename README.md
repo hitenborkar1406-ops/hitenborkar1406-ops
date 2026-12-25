@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/hero.svg?v=5f02cd65cfa5" width="100%" alt="Hiten Borkar · Nagpur, India · Computer Science at Ramdeobaba University, 2028. From traffic maps to IV monitors. 663 contributions, 104 active days, longest streak of 82 days."/>
+<img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/hero.svg?v=1b89fb9e54af" width="100%" alt="Hiten Borkar · Nagpur, India · Computer Science at Ramdeobaba University, 2028. From traffic maps to IV monitors. 664 contributions, 105 active days, longest streak of 83 days."/>
 
 <a href="https://hitenborkar1406-ops.github.io/Portfolio/"><img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/nav-portfolio.svg?v=f0e7edc90227" width="24%" alt="Portfolio"/></a>
 <a href="https://www.linkedin.com/in/hiten-borkar-153a29326"><img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/nav-linkedin.svg?v=fe240d0a652a" width="24%" alt="LinkedIn"/></a>
@@ -44,7 +44,7 @@
 <br/>
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/heatmap.svg?v=09ba3c7ec10a" width="100%" alt="663 contributions from 26 Dec 2025 to 25 Dec 2026. Peak of 86 on 10 Nov 2026."/>
+  <img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/heatmap.svg?v=05035eb16822" width="100%" alt="664 contributions from 26 Dec 2025 to 25 Dec 2026. Peak of 86 on 10 Nov 2026."/>
   <br/><br/>
   <img src="https://raw.githubusercontent.com/hitenborkar1406-ops/hitenborkar1406-ops/main/cards/languages.svg?v=ff666da14bac" width="100%" alt="Share by code size — JavaScript 36.4%, Python 32.1%, CSS 15.4%, HTML 12.1%, Jupyter Notebook 3.5%, Shell 0.1%, Dockerfile 0.1%, Other 0.2%"/>
 </div>
