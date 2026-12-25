@@ -32,7 +32,7 @@ OLIVE, YELLOW = "#3E4428", "#FFD21F"
 INK, SOFT, MUTED, DIM = "#242419", "#363523", "#403C27", "#46422D"
 CREAM = "#FFFAE9"  # text on olive
 LINE, RAISED = "#BDA980", "#E8DBC2"
-HEAT = ["#C8B28A", "#B0AC7B", "#878B5E", "#5B5E3C", "#FFD21F"]  # level 0..4
+HEAT = ["#CAB68B", "#BCC283", "#92A054", "#65743A", "#3E4428"]  # level 0..4: empty, then light to dark olive (darker = more)
 
 SANS = '-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif'
 STYLE = (
