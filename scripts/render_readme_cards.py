@@ -32,14 +32,14 @@ OLIVE, YELLOW = "#3E4428", "#FFD21F"
 INK, SOFT, MUTED, DIM = "#242419", "#363523", "#403C27", "#46422D"
 CREAM = "#FFFAE9"  # text on olive
 LINE, RAISED = "#BDA980", "#E8DBC2"
-# Heatmap shades, level 0..5. Fixed buckets (not quartiles) so 7 and 86 contributions never look alike.
-# A familiar light-to-dark green scale: it contrasts with the sand card and darker always means more.
-HEAT = ["#D2C097", "#CFE8A0", "#8FD17A", "#3FB05A", "#1F8040", "#0B4A26"]
-HEAT_RANGES = ["0", "1", "2–4", "5–9", "10–24", "25+"]
+# Heatmap in GitHub's own dark-theme look: same card colours and the standard five greens.
+# Fixed buckets (not relative quartiles) so a 7 and an 86 never share a colour.
+HEAT = ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]
+HEAT_RANGES = ["0", "1–3", "4–9", "10–24", "25+"]
 
 
 def heat_level(count):
-    return 0 if count <= 0 else 1 if count == 1 else 2 if count <= 4 else 3 if count <= 9 else 4 if count <= 24 else 5
+    return 0 if count <= 0 else 1 if count <= 3 else 2 if count <= 9 else 3 if count <= 24 else 4
 
 SANS = '-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif'
 STYLE = (
@@ -379,30 +379,30 @@ def render_achievements():
 
 
 def render_heatmap(days, total):
-    W, H = 1200, 376
+    """A GitHub-style contribution graph: dark card, month labels, Mon/Wed/Fri rows, Less-More legend."""
+    W, H = 1200, 320
     if not days:
         return
+    BG, EDGE, TEXT, SUBTLE = "#0d1117", "#30363d", "#e6edf3", "#8b949e"
     last = date.fromisoformat(days[-1]["date"])
     win_start = date.fromisoformat(days[0]["date"])
     first = win_start - timedelta(days=(win_start.weekday() + 1) % 7)  # back up to a Sunday
     counts = {d["date"]: int(d.get("contributionCount", 0)) for d in days}
-    level = heat_level
     peak_day = max(counts, key=counts.get) if total else None
-    x0, y0, pitch, cell = 96, 166, 20, 17  # 53 columns end exactly at x=1153
+    pitch, cell = 20, 16
     columns = ((last - first).days + 7) // 7
+    x0, y0 = 1200 - 32 - columns * pitch + (pitch - cell), 128
 
     body = (
-        panel(W, H, 26, glow=(1200, -40, 300, YELLOW, 0.14))  # kept faint so yellow cells stay crisp
-        + icon_tile(48, 38, 36, "calendar-days", 20)
-        + t(98, 66, "Contribution calendar", 32, INK, 800)
-        + t(48, 108, f"{win_start:%d %b %Y} – {last:%d %b %Y}".upper(), 15, MUTED, 700, ls=2)
-        + t(1152, 70, f"{total:,}", 52, OLIVE, 800, "end")
-        + t(1152, 104, "CONTRIBUTIONS", 15, MUTED, 700, "end", ls=2)
-        + f'<path d="M48 126H1152" stroke="{LINE}"/>'
+        f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="14" fill="{BG}" stroke="{EDGE}"/>'
+        + t(32, 56, f"{total:,} contributions in the last year", 26, TEXT, 600)
     )
+    if peak_day:
+        pd = datetime.strptime(peak_day, "%Y-%m-%d").strftime("%-d %b %Y")
+        body += t(W - 32, 56, f"Busiest day: {counts[peak_day]} contributions on {pd}", 17, SUBTLE, 500, "end")
 
-    # month labels sit above the column that contains the 1st of each month. The window starts
-    # mid-month, so its partial first month is only labelled when it has room (no clash with the next).
+    # month labels sit above the column that contains the 1st of each month; the partial first month
+    # is dropped when it has no room before the next label
     marks = [(0, win_start)]
     for offset in range((last - first).days + 1):
         d = first + timedelta(days=offset)
@@ -415,9 +415,9 @@ def render_heatmap(days, total):
         if not shown or col - shown[-1][0] >= 3:
             shown.append((col, d))
     for col, d in shown:
-        body += t(x0 + col * pitch, 154, d.strftime("%b"), 16, SOFT, 700)
+        body += t(x0 + col * pitch, 114, d.strftime("%b"), 16, TEXT, 400)
     for row, name in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
-        body += t(48, y0 + row * pitch + 13, name, 15, MUTED, 600)
+        body += t(32, y0 + row * pitch + 13, name, 16, TEXT, 400)
 
     for col in range(columns):
         for row in range(7):
@@ -428,22 +428,25 @@ def render_heatmap(days, total):
             count = counts.get(key, 0)
             x, y = x0 + col * pitch, y0 + row * pitch
             label = f"{day.strftime('%A, %B %-d, %Y')}: {count} contribution{'' if count == 1 else 's'}"
-            body += f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="4" fill="{HEAT[level(count)]}" class="pop" style="animation-delay:{0.1 + col * 0.012 + row * 0.008:.3f}s"><title>{escape(label)}</title></rect>'
+            stroke = ' stroke="#ffffff" stroke-opacity=".05"' if count == 0 else ' stroke="#ffffff" stroke-opacity=".08"'
+            body += (
+                f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{HEAT[heat_level(count)]}"{stroke} '
+                f'class="pop" style="animation-delay:{0.1 + col * 0.012 + row * 0.008:.3f}s"><title>{escape(label)}</title></rect>'
+            )
 
-    fy = 348
-    if peak_day:
-        pd = datetime.strptime(peak_day, "%Y-%m-%d").strftime("%d %b %Y").upper()
-        body += (
-            f'<rect x="48" y="{fy - 14}" width="17" height="17" rx="4" fill="{HEAT[level(counts[peak_day])]}"/>'
-            + t(76, fy, f"PEAK DAY · {pd} · {counts[peak_day]} CONTRIBUTIONS", 15, SOFT, 700, ls=1.5)
-        )
-    x = 1152
+    # legend: Less [5 swatches] More, with the contribution range of each shade in its tooltip
+    fy = 288
+    x = W - 32
+    body += t(x, fy, "More", 15, SUBTLE, 400, "end")
+    x -= tw("More", 15, False) + 10
     for color, rng in reversed(list(zip(HEAT, HEAT_RANGES))):
-        body += t(x, fy, rng, 14, MUTED, 600, "end")
-        x -= tw(rng, 14, True) + 6
-        body += f'<rect x="{x - cell:.1f}" y="{fy - 14}" width="{cell}" height="{cell}" rx="4" fill="{color}"/>'
-        x -= cell + 18
-    body += t(x + 4, fy, "Contributions per day", 14, MUTED, 600, "end")
+        x -= cell
+        body += (f'<rect x="{x}" y="{fy - 13}" width="{cell}" height="{cell}" rx="3" fill="{color}" '
+                 f'stroke="#ffffff" stroke-opacity=".08"><title>{rng} contributions</title></rect>')
+        x -= 4
+    body += t(x - 6, fy, "Less", 15, SUBTLE, 400, "end")
+    body += t(32, fy, "Shades: 1–3 · 4–9 · 10–24 · 25+ contributions per day", 15, SUBTLE, 400)
+
     summary = f"{total:,} contributions from {win_start:%d %b %Y} to {last:%d %b %Y}."
     if peak_day:
         summary += f" Peak of {counts[peak_day]} on {pd}."
