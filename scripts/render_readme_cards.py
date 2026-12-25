@@ -33,10 +33,9 @@ INK, SOFT, MUTED, DIM = "#242419", "#363523", "#403C27", "#46422D"
 CREAM = "#FFFAE9"  # text on olive
 LINE, RAISED = "#BDA980", "#E8DBC2"
 # Heatmap shades, level 0..5. Fixed buckets (not quartiles) so 7 and 86 contributions never look alike.
-# Darker = more: pale yellow -> yellow -> olive -> dark olive. Level 0 is a quiet sand tone.
-HEAT = ["#D2C097", "#F1E3A0", "#E2C93F", "#A9A83A", "#6B7636", "#3E4428"]
+# A familiar light-to-dark green scale: it contrasts with the sand card and darker always means more.
+HEAT = ["#D2C097", "#CFE8A0", "#8FD17A", "#3FB05A", "#1F8040", "#0B4A26"]
 HEAT_RANGES = ["0", "1", "2–4", "5–9", "10–24", "25+"]
-HEAT_LABEL_MIN = 10  # days at or above this show their count inside the cell
 
 
 def heat_level(count):
@@ -430,8 +429,6 @@ def render_heatmap(days, total):
             x, y = x0 + col * pitch, y0 + row * pitch
             label = f"{day.strftime('%A, %B %-d, %Y')}: {count} contribution{'' if count == 1 else 's'}"
             body += f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="4" fill="{HEAT[level(count)]}" class="pop" style="animation-delay:{0.1 + col * 0.012 + row * 0.008:.3f}s"><title>{escape(label)}</title></rect>'
-            if count >= HEAT_LABEL_MIN:
-                body += t(x + cell / 2, y + cell / 2 + 3.5, str(count), 9.5, CREAM, 800, "middle")
 
     fy = 348
     if peak_day:
