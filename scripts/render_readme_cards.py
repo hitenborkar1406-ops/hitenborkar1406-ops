@@ -638,8 +638,10 @@ SKILL_GROUPS = [
         ("Pandas", "brand", "pandas"), ("NumPy", "brand", "numpy"), ("SciPy", "mono", "scipy"),
         ("XGBoost", "lucide", "trending-up"), ("Plotly", "brand", "plotly"), ("Matplotlib", "brand", "matplotlib"),
     ]),
-    ("IOT & EMBEDDED", "cpu", [("ESP32", "mono", "espressif"), ("MQTT", "mono", "mqtt")]),
-    ("DATABASES", "database", [("SQL", "lucide", "table-properties"), ("SQLite", "brand", "sqlite"), ("DBMS", "lucide", "database")]),
+    ("IOT & DATABASES", "cpu", [
+        ("ESP32", "mono", "espressif"), ("MQTT", "mono", "mqtt"),
+        ("SQL", "lucide", "table-properties"), ("SQLite", "brand", "sqlite"), ("DBMS", "lucide", "database"),
+    ]),
     ("CS FUNDAMENTALS", "graduation-cap", [
         ("DSA", "lucide", "binary"), ("OOP", "lucide", "boxes"),
         ("Operating Systems", "lucide", "cpu"), ("Computer Networks", "lucide", "network"),
@@ -656,47 +658,42 @@ SKILL_GROUPS = [
 
 
 def render_skills():
-    W, pad, cols, gap = 1200, 48, 4, 28
-    col_w = (W - 2 * pad - gap * (cols - 1)) / cols
-    chip_h, chip_gap = 46, 10
-    layouts = []
+    """One row per group: label on the left, chips flowing to the right. Far shorter than stacked columns."""
+    W, pad, label_w = 1200, 44, 232
+    flow_w = W - 2 * pad - label_w
+    chip_h, chip_gap, row_gap = 40, 10, 18
+    rows = []
     for title, icon, skills in SKILL_GROUPS:
-        x, y, row = 0.0, 0.0, []
+        x, y, chips = 0.0, 0.0, []
         for label, kind, name in skills:
-            w = 16 + 22 + 10 + tw(label, 17, bold=True) + 18
-            if x and x + w > col_w:
+            w = 14 + 20 + 9 + tw(label, 16, bold=True) + 16
+            if x and x + w > flow_w:
                 x, y = 0.0, y + chip_h + chip_gap
-            row.append((x, y, w, label, kind, name))
+            chips.append((x, y, w, label, kind, name))
             x += w + chip_gap
-        layouts.append((title, icon, row, y + chip_h))
+        rows.append((title, icon, chips, y + chip_h))
 
-    row_heights = []
-    for r in range(0, len(layouts), cols):
-        row_heights.append(44 + max(h for *_, h in layouts[r:r + cols]))
-    top, between = 40, 34
-    H = top + sum(row_heights) + between * (len(row_heights) - 1) + 34
-
+    top = 34
+    H = top + sum(h for *_, h in rows) + row_gap * (len(rows) - 1) + 34
     body = panel(W, H, 26, glow=(1100, 30, 420, YELLOW, 0.26))
-    y_cursor = top
-    for ri, r in enumerate(range(0, len(layouts), cols)):
-        for ci, (title, icon, chips, _) in enumerate(layouts[r:r + cols]):
-            gx = pad + ci * (col_w + gap)
-            body += lucide(icon, gx, y_cursor - 2, 20, OLIVE) + t(gx + 30, y_cursor + 14, title, 16, OLIVE, 800, ls=2.5)
-            body += f'<path d="M{gx:.0f} {y_cursor + 30}H{gx + col_w:.0f}" stroke="{LINE}"/>'
-            for (cx, cy, w, label, kind, name) in chips:
-                x, y = gx + cx, y_cursor + 44 + cy
-                body += f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{chip_h}" rx="12" fill="{RAISED}" stroke="{LINE}"/>'
-                ix, iy = x + 14, y + (chip_h - 22) / 2
-                if kind == "brand":
-                    body += brand(name, round(ix, 1), round(iy, 1), 22)
-                elif kind == "mono":
-                    body += brand(name, round(ix, 1), round(iy, 1), 22, INK)
-                else:
-                    body += lucide(name, round(ix, 1), round(iy, 1), 22, OLIVE)
-                body += t(round(x + 14 + 22 + 10, 1), round(y + chip_h / 2 + 6, 1), label, 17, INK, 700)
-        y_cursor += row_heights[ri] + between
-        if ri < len(row_heights) - 1:
-            body += f'<path d="M{pad} {y_cursor - between / 2:.0f}H{W - pad}" stroke="{LINE}" stroke-dasharray="2 6"/>'
+    y = top
+    for i, (title, icon, chips, h) in enumerate(rows):
+        body += lucide(icon, pad, y + (chip_h - 20) / 2, 20, OLIVE)
+        body += t(pad + 30, y + chip_h / 2 + 5, title, 14, OLIVE, 800, ls=2)
+        for cx, cy, w, label, kind, name in chips:
+            x0, y0 = pad + label_w + cx, y + cy
+            body += f'<rect x="{x0:.1f}" y="{y0:.1f}" width="{w:.1f}" height="{chip_h}" rx="11" fill="{RAISED}" stroke="{LINE}"/>'
+            ix, iy = round(x0 + 14, 1), round(y0 + (chip_h - 20) / 2, 1)
+            if kind == "brand":
+                body += brand(name, ix, iy, 20)
+            elif kind == "mono":
+                body += brand(name, ix, iy, 20, INK)
+            else:
+                body += lucide(name, ix, iy, 20, OLIVE)
+            body += t(round(x0 + 14 + 20 + 9, 1), round(y0 + chip_h / 2 + 5.5, 1), label, 16, INK, 700)
+        y += h + row_gap
+        if i < len(rows) - 1:
+            body += f'<path d="M{pad} {y - row_gap / 2:.0f}H{W - pad}" stroke="{LINE}" stroke-dasharray="2 6"/>'
     labels = [label for _, _, skills in SKILL_GROUPS for label, _, _ in skills]
     save("skills.svg", W, int(H), "Technical skills including " + ", ".join(labels), body)
 
