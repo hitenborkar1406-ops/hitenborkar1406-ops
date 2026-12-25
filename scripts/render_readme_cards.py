@@ -394,12 +394,15 @@ def render_heatmap(days, total):
         + f'<path d="M48 126H1152" stroke="{LINE}"/>'
     )
 
-    # month labels sit above the column that contains the 1st of each month
+    # month labels sit above the column that contains the 1st of each month. The window starts
+    # mid-month, so its partial first month is only labelled when it has room (no clash with the next).
     marks = [(0, win_start)]
     for offset in range((last - first).days + 1):
         d = first + timedelta(days=offset)
         if d.day == 1 and offset >= 7:
             marks.append((offset // 7, d))
+    if len(marks) > 1 and marks[1][0] - marks[0][0] < 4:
+        marks = marks[1:]
     shown = []
     for col, d in marks:
         if not shown or col - shown[-1][0] >= 3:
@@ -427,11 +430,19 @@ def render_heatmap(days, total):
             f'<rect x="48" y="{fy - 14}" width="17" height="17" rx="4" fill="{HEAT[level(counts[peak_day])]}"/>'
             + t(76, fy, f"PEAK DAY · {pd} · {counts[peak_day]} CONTRIBUTIONS", 15, SOFT, 700, ls=1.5)
         )
-    lx = 1152 - tw("More", 15, True) - 14 - (5 * pitch - 3)
-    body += t(lx - 14, fy, "Less", 15, MUTED, 600, "end")
-    for j, color in enumerate(HEAT):
-        body += f'<rect x="{lx + j * pitch:.1f}" y="{fy - 14}" width="{cell}" height="{cell}" rx="4" fill="{color}"/>'
-    body += t(1152, fy, "More", 15, MUTED, 600, "end")
+    nz = sorted(v for v in counts.values() if v > 0)
+    q = [nz[min(len(nz) - 1, int(len(nz) * f))] for f in (0.25, 0.5, 0.75)] if nz else [1, 2, 3]
+    ranges = ["0", f"1–{q[0]}" if q[0] > 1 else "1", f"{q[0] + 1}–{q[1]}" if q[1] > q[0] + 1 else f"{q[1]}",
+              f"{q[1] + 1}–{q[2]}" if q[2] > q[1] + 1 else f"{q[2]}", f"{q[2] + 1}+"]
+    ranges[1:4] = [r if r else "" for r in ranges[1:4]]
+    x = 1152
+    for color, rng in reversed(list(zip(HEAT, ranges))):
+        w = tw(rng, 14, True)
+        body += t(x, fy, rng, 14, MUTED, 600, "end")
+        x -= w + 6
+        body += f'<rect x="{x - cell:.1f}" y="{fy - 14}" width="{cell}" height="{cell}" rx="4" fill="{color}"/>'
+        x -= cell + 20
+    body += t(x + 6, fy, "Contributions per day", 14, MUTED, 600, "end")
     summary = f"{total:,} contributions from {win_start:%d %b %Y} to {last:%d %b %Y}."
     if peak_day:
         summary += f" Peak of {counts[peak_day]} on {pd}."
