@@ -296,28 +296,6 @@ def render_nav():
         save(file, 172, 56, label, body)
 
 
-def render_tiles():
-    # The three tiles mirror the palette itself: sand (main), olive (second), yellow (accent).
-    tiles = [
-        ("build.svg", "BUILD", "Software & systems", "01", "code-xml", dict(
-            fill="url(#panel)", stroke=LINE, tile="url(#olive)", glyph=YELLOW, label=OLIVE, title=INK, foot=MUTED, arrow=OLIVE, num=DIM)),
-        ("data.svg", "DATA", "ML & analytics", "02", "brain-circuit", dict(
-            fill="url(#olive)", stroke="#4A4D30", tile=YELLOW, glyph=OLIVE, label=YELLOW, title=CREAM, foot="#F9F1D9", arrow=YELLOW, num="#F7F2CD")),
-        ("explore.svg", "EXPLORE", "Ideas & research", "03", "compass", dict(
-            fill="url(#yellow)", stroke="#D9AA00", tile="url(#olive)", glyph=YELLOW, label=OLIVE, title=INK, foot=SOFT, arrow=INK, num="#6B5000")),
-    ]
-    for file, label, subtitle, num, icon, c in tiles:
-        body = (
-            panel(380, 190, 22, 10, 10, fill=c["fill"], stroke=c["stroke"], sheen=c["fill"] != "url(#olive)")
-            + icon_tile(34, 34, 52, icon, 28, fill=c["tile"], glyph=c["glyph"])
-            + t(366, 76, num, 30, c["num"], 800, "end")
-            + t(34, 120, label, 17, c["label"], 700, mono=True, ls=2.5)
-            + t(34, 154, subtitle, 28, c["title"], 800)
-            + t(34, 185, "View project", 18, c["foot"], 600)
-            + lucide("arrow-up-right", 34 + tw("View project", 18, bold=True) + 6, 168, 20, c["arrow"])
-        )
-        save(file, 400, 210, f"{label} — {subtitle}", body)
-
 
 def render_about():
     W, H = 1200, 300
@@ -391,79 +369,6 @@ def render_achievements():
          "2nd place at Hacksagon 2026 (ABV-IIITM). 2nd runner-up at the RCOEM TBI Ideathon, with a ₹5,000 team prize.", body)
 
 
-def render_connect():
-    W, H = 1200, 210
-    email = "hitenborkar1406@gmail.com"
-    pw = 24 + 24 + 12 + tw(email, 20, bold=True) + 48
-    body = (
-        panel(W, H, 26, fill="url(#olive)", stroke="#4A4D30", glow=(1050, 30, 420, YELLOW, 0.12), sheen=False)
-        + t(48, 92, "Let’s work together.", 42, CREAM, 800)
-        + t(48, 134, "I’m looking for a software engineering internship.", 20, "#F9F1D9", 500)
-        + t(48, 176, "NAGPUR, INDIA  ·  CLASS OF 2028", 14, YELLOW, 700, mono=True, ls=2.5)
-        + f'<rect x="{W - 48 - pw:.0f}" y="76" width="{pw:.0f}" height="58" rx="29" fill="url(#yellow)"/>'
-        + lucide("mail", round(W - 48 - pw + 26), 93, 24, OLIVE)
-        + t(round(W - 48 - pw + 62), 112, email, 20, INK, 800)
-    )
-    save("connect.svg", W, H, "Open to software engineering internships · Email Hiten Borkar", body)
-
-
-def render_activity(total, days_count, active, current, best, busiest, monthly):
-    W, H = 1200, 448
-    keys = sorted(monthly)
-    values = [monthly.get(k, 0) for k in keys]
-    maximum = max(values) or 1
-    peak = max(keys, key=monthly.get)
-    peak_label = datetime.strptime(peak, "%Y-%m").strftime("%B %Y").upper()
-
-    body = (
-        '<defs><linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7E8256"/><stop offset="1" stop-color="#5B5E3C"/></linearGradient>'
-        '<linearGradient id="peak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE266"/><stop offset="1" stop-color="#F2BE00"/></linearGradient></defs>'
-        + panel(W, H, 26, glow=(1000, 40, 420, YELLOW, 0.30))
-        + lucide("trending-up", 48, 38, 22, OLIVE)
-        + t(82, 55, f"GITHUB ACTIVITY · {days_count} DAYS", 16, MUTED, 700, ls=2.5)
-        + t(48, 138, f"{total:,}", 72, INK, 800)
-        + t(48 + tw(f"{total:,}", 72, bold=True) + 18, 138, "contributions", 28, OLIVE, 700)
-        + t(48, 172, f"PEAK MONTH · {peak_label}" if total else "NO CONTRIBUTIONS IN THIS PERIOD", 15, MUTED, 600, ls=2)
-    )
-    base, top, x0, span = 376, 206, 48, 744
-    for frac in (0, 0.5, 1):
-        y = base - (base - top) * frac
-        dash = "" if frac == 0 else ' stroke-dasharray="3 6"'
-        body += f'<path d="M{x0} {y:.1f}H{x0 + span}" stroke="{LINE}"{dash}/>'
-    slot = span / max(len(keys), 1)
-    for i, (key, value) in enumerate(zip(keys, values)):
-        bw = min(40, slot - 10)
-        x = x0 + i * slot + (slot - bw) / 2
-        h = (base - top) * value / maximum
-        is_peak = key == peak and value > 0
-        if h:
-            body += top_bar(round(x, 1), round(base - h, 1), bw, round(h, 1), 9, "url(#peak)" if is_peak else "url(#bar)", f' class="grow" style="animation-delay:{i * 0.06:.2f}s"')
-            body += t(round(x + bw / 2, 1), round(base - h - 10, 1), f"{value:,}", 18 if is_peak else 15, INK if is_peak else MUTED, 800 if is_peak else 600, "middle", extra=f' class="fade" style="animation-delay:{0.55 + i * 0.06:.2f}s"')
-        month = datetime.strptime(key, "%Y-%m")
-        body += t(round(x + bw / 2, 1), 402, month.strftime("%b"), 15, MUTED, 600, "middle")
-        if i == 0 or month.month == 1:
-            body += t(round(x + bw / 2, 1), 420, month.strftime("%Y"), 14, DIM, 600, "middle")
-
-    busy_date = busiest.get("date", "—")
-    try:
-        busy_date = datetime.strptime(busy_date, "%Y-%m-%d").strftime("%d %b").upper()
-    except (ValueError, TypeError):
-        pass
-    body += f'<path d="M834 44V{H - 44}" stroke="{LINE}"/>'
-    blocks = [
-        ("flame", str(best), " days", f"LONGEST STREAK · CURRENT {current}"),
-        ("calendar-check", str(active), f" / {days_count}", "DAYS WITH A CONTRIBUTION"),
-        ("zap", str(int(busiest.get("contributionCount", 0))), "", f"BUSIEST DAY · {busy_date}" if total else "DAILY CONTRIBUTIONS"),
-    ]
-    for i, (icon, value, unit, label) in enumerate(blocks):
-        y = 52 + i * 128
-        body += (
-            icon_tile(872, y, 40, icon, 22)
-            + t(930, y + 56, value, 54, INK, 800)
-            + (t(930 + tw(value, 54, bold=True) + 10, y + 56, unit, 22, OLIVE, 700) if unit else "")
-            + t(872, y + 88, label, 14, MUTED, 600, ls=0.8)
-        )
-    save("activity.svg", W, H, f"{total:,} contributions on {active} of {days_count} days. Longest streak of {best} days.", body)
 
 
 def render_heatmap(days, total):
@@ -728,11 +633,8 @@ def main():
     render_hero(total, active, best)
     render_nav()
     render_about()
-    render_tiles()
     render_repo_cards(repos)
-    render_connect()
     render_achievements()
-    render_activity(total, len(days), active, current, best, busiest, monthly)
     render_heatmap(days, total)
     render_languages(repos)
     render_skills()
